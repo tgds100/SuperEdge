@@ -13,9 +13,9 @@ const CFG = {
 
   pathPrefix: [
     '/api/v1/chat',
-    '/api/v2beta/events',
     '/telemetry/ingest',
     '/push/gateway',
+    '/v2beta',
   ],
 
   maxED: 8 * 1024,
