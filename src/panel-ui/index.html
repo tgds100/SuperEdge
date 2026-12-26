@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>SuperEdge Pro 节点配置系统</title>
+<script>
+(function () {
+  try {
+    var pref = localStorage.getItem('ui-theme');
+    var sys = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (pref === 'dark' || (pref !== 'light' && sys)) document.documentElement.classList.add('theme-dark');
+  } catch (e) {}
+})();
+</script>
+<!--__STYLE__-->
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand-name">SuperEdge Pro 节点配置系统</span>
+    <span class="chip">私有面板</span>
+  </div>
+  <div class="top-actions">
+    <div class="tool-menu-wrap" id="tool-menu-wrap">
+      <button type="button" id="tool-menu-btn" class="ghost small" aria-haspopup="true" aria-expanded="false" title="打开本地辅助工具">工具</button>
+      <div id="tool-menu" class="tool-menu" hidden>
+        <button type="button" id="tool-token-btn" class="tool-menu-item">Token 工具</button>
+      </div>
+    </div>
+    <button type="button" id="theme-btn" class="ghost small" title="切换外观主题：自动跟随系统 / 明亮 / 暗色">自动</button>
+    <span id="top-state" class="pill ok">已生成</span>
+    <button type="button" id="lock-btn" class="ghost small" title="退出登录：注销服务端会话并返回口令登录页">退出登录</button>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="workspace">
+
+    <nav class="rail" aria-label="配置分区导航">
+      <p class="rail-title">配置流程</p>
+      <a class="rail-item is-active" href="#sec-id"><span class="idx">01</span><span class="txt">身份概览</span></a>
+      <a class="rail-item" href="#sec-access"><span class="idx">02</span><span class="txt">出站方式</span></a>
+      <a class="rail-item" href="#sec-node"><span class="idx">03</span><span class="txt">节点标识</span></a>
+      <a class="rail-item" href="#sec-transport"><span class="idx">04</span><span class="txt">传输档位</span></a>
+      <div class="rail-note">
+        <p>四步配置法</p>
+        <span>选协议与出站 → 填优选与路径 → 点生成链接 → 复制或扫码导入客户端。</span>
+      </div>
+      <div class="rail-foot">
+        <span class="rail-ver">v__APP_VER__</span>
+        <span>本地计算</span>
+      </div>
+    </nav>
+
+    <div class="stack">
+
+      <section class="hero" aria-label="系统简介与使用指南">
+        <div class="hero-top">
+          <div>
+            <span class="eyebrow">SUPEREDGE PRO · PRIVATE CONSOLE</span>
+            <h1>节点接入与出站配置</h1>
+            <p class="hero-sub">本页面用于组合协议、出站线路、优选地址与传输档位，实时生成 VLESS / Trojan 分享链接、手动配置 Path、sing-box / Xray 出站配置与二维码。所有参数拼装与 Token 编码均在你的浏览器本地完成，不会自动修改线上 Worker 配置。</p>
+          </div>
+        </div>
+        <div class="steps" aria-label="四步操作指引">
+          <div class="step"><b>1</b><div><strong>选协议与出站</strong><span>确定客户端连入协议与目标流量的出口线路</span></div></div>
+          <div class="step"><b>2</b><div><strong>定优选与档位</strong><span>按需填写优选 IP / 域名，选择传输调优档位</span></div></div>
+          <div class="step"><b>3</b><div><strong>生成与校验</strong><span>修改后点击「生成链接」，确认状态为「已生成」</span></div></div>
+          <div class="step"><b>4</b><div><strong>导入客户端</strong><span>复制链接、下载 JSON，或点击按钮生成二维码</span></div></div>
+        </div>
+        <details class="guide">
+          <summary>展开完整使用说明、平台限制与安全须知</summary>
+          <div class="guide-grid">
+            <div class="guide-item">
+              <h3>面板改了配置，线上会跟着变吗？</h3>
+              <p>不会。本页只根据当前表单生成客户端连接参数。服务端默认凭据来自部署时的 <code>CFG</code> 配置块（UUID、密码、接入路径前缀、档位数值）；出站策略与传输档位则写在链接的 Path 里，由客户端连接时带给服务端动态执行。只有改代码顶部的 <code>CFG</code> 并重新部署，才会改变服务端默认凭据与可用路径。</p>
+            </div>
+            <div class="guide-item">
+              <h3>为什么要中转？直连不是最快吗？</h3>
+              <p>直连确实延迟最低、出口为 Cloudflare 边缘节点；但 Workers 的 <code>cloudflare:sockets</code> TCP 出站无法直接连通 Cloudflare 自有网段的 IP，访问这类目标时直连必败。备用出站（s5 / h / ip）会在直连失败时接管连接；全局出站（g5 / gh）则让所有流量固定走你的代理出口。</p>
+            </div>
+            <div class="guide-item">
+              <h3>登录状态与自动退出登录规则</h3>
+              <p>登录口令在服务端校验，通过后下发 HMAC 签名会话 Cookie（HttpOnly，12 小时有效）。页面连续 15 分钟无键盘鼠标操作会自动退出登录并回到登录页；点右上角「退出登录」可立即结束会话。同一来源 IP 10 分钟内口令错误达 10 次会被限流。</p>
+            </div>
+            <div class="guide-item">
+              <h3>外部请求与数据边界</h3>
+              <p>面板不加载任何外部脚本、字体或图片。唯一的外发请求发生在你主动点击「生成二维码」时：当前完整节点链接会作为参数发送给你自建的接口 <code>qr.tgds.eu.org</code> 换取 SVG 图片。右上角「Token 工具」完全离线运行，不发任何网络请求。</p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <section class="block" id="sec-id" aria-labelledby="h-id">
+        <header class="block-head">
+          <div>
+            <span class="idx-line">01 / 身份概览</span>
+            <h2 id="h-id">协议选择与节点凭据</h2>
+            <p class="block-sub">选择导出链接所用的协议类型，并核对本节点的认证凭据与域名信息。</p>
+          </div>
+          <span id="proto-tag" class="tag ok">VLESS</span>
+        </header>
+
+        <div class="field">
+          <label id="proto-label">链接协议</label>
+          <div class="picker two" role="radiogroup" aria-labelledby="proto-label">
+            <label class="opt"><input type="radio" name="proto" value="vless" data-label="VLESS" checked><span class="opt-body"><b>VLESS</b><em>UUID 鉴权 · 客户端兼容最广</em></span></label>
+            <label class="opt"><input type="radio" name="proto" value="trojan" data-label="Trojan"><span class="opt-body"><b>Trojan</b><em>密码鉴权 · 协议头模拟 HTTPS</em></span></label>
+          </div>
+          <p class="help">两种协议共用同一组接入路径，服务端按首包内容自动识别（VLESS 看首段 UUID，Trojan 看密码的 SHA-224 十六进制摘要），因此切换协议无需重新部署 Worker。这里的选择只决定生成哪种分享链接、二维码与导出 JSON。</p>
+        </div>
+
+        <div class="facts">
+          <div class="fact wide">
+            <span class="k" id="id-cred-key">节点 UUID</span>
+            <code id="id-uuid"></code>
+            <button type="button" id="id-eye" class="mini" title="显示凭据，10 秒后自动恢复打码">显示</button>
+            <button type="button" id="cp-cred" class="mini">复制</button>
+          </div>
+          <div class="fact">
+            <span class="k">面板域名（SNI / Host）</span>
+            <code id="id-host"></code>
+          </div>
+          <div class="fact">
+            <span class="k">客户端连接地址</span>
+            <code id="id-server">未生成</code>
+          </div>
+        </div>
+        <div class="fact-notes">
+          <p><b>凭据保护：</b>UUID / 密码默认打码显示，点击「显示」查看明文后会在 10 秒后自动隐藏，避免屏幕共享或旁人路过时泄露。</p>
+          <p><b>两个地址的区别：</b>「面板域名（SNI / Host）」是 TLS 证书校验的 SNI 与 WebSocket 的 Host 头（固定为你的 Worker 域名）；「客户端连接地址」是客户端 TCP 真正拨号的服务器地址，可在下方第 03 区改为优选 IP 或优选域名。</p>
+        </div>
+      </section>
+
+      <section class="block" id="sec-access" aria-labelledby="h-access">
+        <header class="block-head">
+          <div>
+            <span class="idx-line">02 / 出站方式</span>
+            <h2 id="h-access">目标流量的出口线路</h2>
+            <p class="block-sub">决定服务端把流量发往哪里。面板按单选生成策略参数，天然避免参数互斥导致的握手 404。</p>
+          </div>
+          <span class="tag">单选</span>
+        </header>
+
+        <div class="picker" id="ptype-group" role="radiogroup" aria-labelledby="h-access">
+          <label class="opt"><input type="radio" name="ptype" value="direct" data-label="纯直连" checked><span class="opt-body"><b>纯直连</b><em>出口为 Cloudflare 节点 · 延迟最低</em></span></label>
+          <label class="opt"><input type="radio" name="ptype" value="ip" data-label="proxyip 中转"><span class="opt-body"><b>proxyip 中转</b><em>直连失败时改走中转站</em></span></label>
+          <label class="opt"><input type="radio" name="ptype" value="s5" data-label="SOCKS5 备用"><span class="opt-body"><b>SOCKS5 备用</b><em>直连优先 · 代理自动接管</em></span></label>
+          <label class="opt"><input type="radio" name="ptype" value="h" data-label="HTTP 备用"><span class="opt-body"><b>HTTP 备用</b><em>直连优先 · HTTP 代理接管</em></span></label>
+          <label class="opt"><input type="radio" name="ptype" value="g5" data-label="SOCKS5 全局"><span class="opt-body"><b>SOCKS5 全局</b><em>全部流量走代理 · 固定出口 IP</em></span></label>
+          <label class="opt"><input type="radio" name="ptype" value="gh" data-label="HTTP 全局"><span class="opt-body"><b>HTTP 全局</b><em>全部流量走代理 · 固定出口 IP</em></span></label>
+        </div>
+
+        <div id="ptype-hint" class="hint-box rich"></div>
+
+        <div id="f-ip" class="collapse">
+          <div class="field">
+            <label for="ip-host">proxyip 中转地址</label>
+            <input id="ip-host" type="text" placeholder="例如 1.2.3.4:443 或 proxy.example.com:443" autocomplete="off" spellcheck="false">
+            <p class="help">proxyip 是一台纯 TCP 透传转发机，只搬运原始字节、不解代理协议。当目标托管在 Cloudflare 上导致直连失败时，由它代为连接目标。支持域名或 IPv4/IPv6（IPv6 写 [地址]:端口）；不写端口默认使用 443。</p>
+          </div>
+          <div class="fmt-row"><span>格式示例：</span><code>1.2.3.4:443</code><code>proxy.example.com:443</code><code>[2001:db8::1]:443</code></div>
+        </div>
+
+        <div id="f-proxy" class="collapse">
+          <div class="sub-head">
+            <span>代理服务器与认证信息</span>
+            <span id="pscheme-wrap" class="pscheme" hidden>
+              <label><input type="radio" name="pscheme" value="http" checked> http:// 明文</label>
+              <label><input type="radio" name="pscheme" value="https"> https:// TLS</label>
+            </span>
+            <span id="s5scheme-wrap" class="pscheme" hidden>
+              <label><input type="radio" name="s5scheme" value="socks5" checked> socks5://</label>
+              <label><input type="radio" name="s5scheme" value="socks5h"> socks5h://</label>
+            </span>
+          </div>
+          <div class="field">
+            <label for="pr-link">快捷粘贴代理链接（可选，自动填充下方三栏）</label>
+            <input id="pr-link" type="text" placeholder="socks5://user:pass@host:port" autocomplete="off" spellcheck="false">
+            <p class="help">支持 socks5://、socks5h://（两者等价，域名均交由代理端解析）、http://、https://，粘贴栏需要带协议头才识别；如果只有纯 host:port，请直接填到下方「代理地址」栏（未写端口时自动补默认端口）。粘贴后会自动切换到对应的 SOCKS5 / HTTP 卡片并选中相同的协议写法，同时保留当前「备用」或「全局」属性。</p>
+          </div>
+          <div class="row">
+            <div class="field grow">
+              <label for="pr-host">代理地址（host:port）</label>
+              <input id="pr-host" type="text" placeholder="1.2.3.4:1080 或 [IPv6]:端口" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="pr-user">用户名</label>
+              <input id="pr-user" type="text" placeholder="可留空（免密）" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="pr-pass">密码</label>
+              <input id="pr-pass" type="text" placeholder="可留空" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <ul class="help-list">
+            <li><b>地址与端口：</b>填纯主机名 / IP 时，服务端自动补默认端口（SOCKS5 为 1080，HTTP 为 8080）。IPv6 必须带英文方括号，如 [2001:db8::1]:1080，端口范围限 1–65535。</li>
+            <li><b>免密可用：</b>用户名和密码全部留空即按无认证连接（SOCKS5 只声明免密方法，HTTP 不携带 Proxy-Authorization 头）；仅填用户名不填密码同样支持。</li>
+            <li><b>特殊字符：</b>密码中的 @、:、/、% 或中文等非 ASCII 字符请直接填原文，面板生成时会自动 URL 编码，切勿手工预先编码导致二次转义。</li>
+            <li><b>SOCKS5 协议写法：</b>卡片上方可选 socks5:// 或 socks5h://。在本项目中两者完全等价，目标域名一律交给代理解析，链接里只会按所选写法输出前缀，连接行为没有区别。</li>
+            <li><b>HTTPS 代理须知：</b>切到 https:// 后，Worker 与代理之间走 TLS 加密，但 Cloudflare 会严格校验代理服务器证书——自签证书或证书域名不匹配的代理会握手失败，必须改回 http://。</li>
+          </ul>
+        </div>
+
+        <details class="fold">
+          <summary>六种出站方式横向对比（触发时机 / 出口 IP / 域名解析位置）</summary>
+          <div class="table-wrap">
+            <table class="cmp-table">
+              <thead>
+                <tr><th>方式</th><th>何时使用</th><th>对外出口 IP</th><th>目标域名在哪解析</th><th>适合场景</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>纯直连</td><td>始终直连</td><td>Cloudflare 节点 IP</td><td>Cloudflare 侧</td><td>普通网站、非 CF 托管目标，追求最低延迟</td></tr>
+                <tr><td>proxyip 中转</td><td>直连失败或竞速胜出</td><td>proxyip 服务器 IP</td><td>Cloudflare 侧连 proxyip</td><td>访问托管在 Cloudflare 的网站（如部分 CF 反向代理站）</td></tr>
+                <tr><td>SOCKS5 备用</td><td>与直连错峰竞速，直连失败优先</td><td>直连为 Cloudflare，代理为代理 IP</td><td>SOCKS5 代理端</td><td>日常主力，兼顾直连速度与代理备用</td></tr>
+                <tr><td>HTTP 备用</td><td>与直连错峰竞速，直连失败优先</td><td>直连为 Cloudflare，代理为代理 IP</td><td>HTTP 代理端（CONNECT）</td><td>手头只有 HTTP CONNECT 代理时使用</td></tr>
+                <tr><td>SOCKS5 全局</td><td>所有连接强制走代理</td><td>固定为 SOCKS5 出口 IP</td><td>SOCKS5 代理端</td><td>要求出口 IP 纯净固定、隐藏 CF 节点特征</td></tr>
+                <tr><td>HTTP 全局</td><td>所有连接强制走代理</td><td>固定为 HTTP 出口 IP</td><td>HTTP 代理端（CONNECT）</td><td>只有 HTTP 代理但要求所有流量固定出口</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fold-note">手动拼 Path 查询串时注意互斥规则：g5 与 gh 不能同时写，g5/gh 不能与 s5、h、ip 混写，键与别名（如 s5 和 socks5）也不能同时非空，否则服务端直接返回 404，绝不静默退回直连。而 s5、h、ip 三种局部备用之间可以并存竞速。</p>
+        </details>
+      </section>
+
+      <section class="block" id="sec-node" aria-labelledby="h-node">
+        <header class="block-head">
+          <div>
+            <span class="idx-line">03 / 节点标识</span>
+            <h2 id="h-node">客户端显示名称与连接地址</h2>
+            <p class="block-sub">只影响客户端「拨哪个地址、叫什么名字」，不改变 TLS 校验与伪装 Host。</p>
+          </div>
+        </header>
+        <div class="field">
+          <label for="nm">节点备注名称（写入链接 # 后缀）</label>
+          <input id="nm" type="text" placeholder="留空则默认使用当前 Worker 域名" autocomplete="off">
+          <p class="help">决定客户端节点列表里显示的名字，例如「香港-电信优选-均衡」。留空时自动取当前域名；特殊字符与中文会自动 URL 编码，不影响连接参数。导出 JSON 时节点名会清理特殊字符后作为出站 tag 与文件名。</p>
+        </div>
+        <div class="row">
+          <div class="field grow">
+            <label for="sv-addr">自定义服务器地址（优选 IP / 优选域名）</label>
+            <input id="sv-addr" type="text" placeholder="留空使用当前 Worker 域名，也可填优选 IP 或域名" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field narrow">
+            <label for="sv-port">HTTPS 端口</label>
+            <input id="sv-port" type="text" inputmode="numeric" placeholder="443" autocomplete="off">
+          </div>
+        </div>
+        <p class="help">用于「优选接入」：填入离你最近的 Cloudflare 优选 IP 或优选域名，客户端就拨这个地址，而 TLS SNI 与 WS Host 仍指向你的真实 Worker 域名，证书校验照常通过。地址栏支持直接粘贴带协议的网址或「域名:端口」，端口会被自动拆到右侧；IPv6 裸地址会自动补方括号。端口限 1–65535，Cloudflare HTTPS 常用端口为 443、2053、2083、2087、2096、8443。</p>
+        <div id="sv-err" class="err"></div>
+
+        <div class="fixed-box">
+          <div class="fixed-title">链接中固定写入的安全与传输参数（不可在此页修改）</div>
+          <div class="fixed-grid">
+            <div><span>传输协议</span><code>type=ws</code></div>
+            <div><span>TLS 加密</span><code>security=tls</code></div>
+            <div><span>SNI / WS Host</span><code>当前面板访问域名</code></div>
+            <div><span>Early Data</span><code>ed=2560</code></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="sec-transport" aria-labelledby="h-transport">
+        <header class="block-head">
+          <div>
+            <span class="idx-line">04 / 传输档位</span>
+            <h2 id="h-transport">传输调优档位与接入路径</h2>
+            <p class="block-sub">档位以 ll 参数传给服务端，控制缓冲区、合包、背压和出站竞速超时；路径决定 WebSocket 握手入口。</p>
+          </div>
+        </header>
+
+        <div class="field">
+          <label id="ll-label">传输档位（写入参数 ll=0..3）</label>
+          <div class="picker four" role="radiogroup" aria-labelledby="ll-label">__LL_OPTIONS__</div>
+          <div id="ll-hint" class="hint-box"></div>
+          <div id="ll-table" class="ll-table" hidden></div>
+          <details class="fold metric-fold">
+            <summary>六个参数的含义说明</summary>
+            <div class="metric-notes">
+              <div><b>单次读取块</b><span>每次从上游 TCP 读出的最大数据块；大块更利吞吐，小碎块才进合包</span></div>
+              <div><b>下行合包</b><span>把上游返回的数据攒满此大小再发成 WebSocket 帧，减少小包开销</span></div>
+              <div><b>上行合包</b><span>把客户端发来的小帧合并后一次写入上游，单次写入不超过此值</span></div>
+              <div><b>背压高水位</b><span>待发数据涨到此值暂停拉上游，降到四分之一（低水位）恢复，超两倍断链</span></div>
+              <div><b>备用错峰</b><span>第一路直连超过此时间未连通，再追加备用出站一起竞速，先通先用</span></div>
+              <div><b>出站总超时</b><span>所有候选出站建立连接的总时间上限，超时本次建连失败（不是 TLS 握手）</span></div>
+            </div>
+            <p class="metric-extra"><b>补充：动态收紧（不在上表）</b>多会话并发时，单会话下行高水位按 48MB 总预算分摊（最低 512KB），上行队列配额按 48MB 分摊（最低 2MB），避免并发连接耗尽 Worker 内存。</p>
+          </details>
+        </div>
+
+        <div class="field">
+          <label>接入路径（WebSocket 握手 Path 的前缀）</label>
+          <div class="picker two path-group" id="path-group" role="radiogroup" aria-label="接入路径">__PATH_OPTIONS__</div>
+          <p class="help">选项来自服务端配置 <code>CFG.pathPrefix</code>。路径命中采用「完全相等」或「路径 + /尾段」规则（区分大小写，不是宽松前缀匹配），未开启 Path Token 时出站参数跟在问号后；开启 Path Token 后参数编码成路径下的一级尾段。普通 HTTP 访问这些路径只会看到 401 或伪装页，不会暴露代理特征。当某条路径被链路干扰时，可切换其余路径重新生成。</p>
+          <div id="path-custom-note" class="token-box" hidden>
+            <p class="help" style="margin:0 0 6px"><span id="path-custom-text"></span></p>
+            <button type="button" id="path-custom-clear" class="mini">恢复使用上方预设路径</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="actionbar">
+        <div class="actionbar-info">
+          <span id="action-state" class="tag ok">已生成</span>
+        </div>
+        <div class="actionbar-btns">
+          <button type="button" id="reset-btn" class="ghost" title="清空本页所有填写项，恢复纯直连与均衡默认配置">重置</button>
+          <button type="button" id="gen-btn" class="primary" title="按当前表单生成或刷新右侧链接（Ctrl / Cmd + Enter）">生成链接</button>
+        </div>
+      </div>
+
+    </div>
+
+    <aside class="output" aria-labelledby="h-out">
+      <header class="output-head">
+        <div>
+          <span class="idx-line">输出结果</span>
+          <h2 id="h-out">链接与客户端配置</h2>
+          <p class="output-sub">当前表单对应的最终产物。修改任意参数后点「生成链接」或按 Ctrl / Cmd + Enter 刷新；显示「未更新」时表示结果尚未跟上表单。</p>
+        </div>
+        <span id="state" class="tag ok">已生成</span>
+      </header>
+
+      <div class="summary">
+        <span><i>协议</i><b id="sum-proto">VLESS</b></span>
+        <span><i>出站</i><b id="sum-ptype">纯直连</b></span>
+        <span><i>传输</i><b id="sum-ll">均衡</b></span>
+        <span><i>路径</i><b id="sum-path">—</b></span>
+        <span><i>参数形态</i><b id="sum-token">明文查询</b></span>
+      </div>
+
+      <div class="token-box">
+        <label class="token-line" for="path-token">
+          <input type="checkbox" id="path-token">
+          <span>隐藏出站参数（Path Token）</span>
+        </label>
+        <div class="token-tip">开启后 Path 变为「接入路径 / Token ?ed=2560」，代理地址、密码和档位不再以明文出现在查询串里。Token 解码失败会被服务端直接返回 404。</div>
+        <div class="token-tip muted-strong">局限：Token 用节点 UUID 做 XOR 混淆，并非强加密。防的是截图、转发和日志扫一眼看到明文；拿到完整 VLESS 链接的人仍可还原（Trojan 链接不含 UUID，无法直接还原）。右上角「工具 → Token 工具」支持双向编码解码、链接反向解析和一键应用到主面板。</div>
+      </div>
+
+      <div class="field">
+        <label for="out-link" id="out-link-label">VLESS 链接</label>
+        <div class="out-row">
+          <input id="out-link" type="text" readonly spellcheck="false">
+          <button type="button" id="cp-link" class="mini">复制</button>
+        </div>
+        <p class="help">一键导入客户端的标准分享链接（适配 v2rayN、Nekoray、Hiddify 等），已打包认证凭据、SNI、WS Host 与完整 Path。</p>
+      </div>
+
+      <div class="field">
+        <label for="out-path">完整 Path（客户端手动新建 WS 节点时填写）</label>
+        <div class="out-row">
+          <input id="out-path" type="text" readonly spellcheck="false">
+          <button type="button" id="cp-path" class="mini">复制</button>
+        </div>
+        <p class="help">与链接内 path 完全一致。手动配置时整串复制到客户端的 WS Path 栏（含末尾 ed=2560），不要拆开或自行二次 URL 编码。</p>
+      </div>
+
+      <div id="out-err" class="err"></div>
+
+      <div class="exp-row">
+        <button type="button" id="expsb" class="ghost" title="下载 sing-box 格式 outbounds JSON 文件">导出 sing-box</button>
+        <button type="button" id="expxr" class="ghost" title="下载 Xray 格式 outbounds JSON 文件">导出 Xray</button>
+      </div>
+      <p class="exp-note">导出为只含单个出站节点的 JSON 文件，点击导出时会先按当前表单刷新链接。sing-box 导出已额外写入 max_early_data 与 Early Data 子协议头字段（sing-box 本身不解析 Path 里的 ed）；Xray 由内核自行解析 Path 中的 ed=2560。</p>
+
+      <div class="qr-box">
+        <img id="qr-img" alt="节点二维码" width="320" height="320" hidden>
+        <div id="qr-tip" class="qr-tip" aria-live="polite">点击按钮后生成，未点击前不发起外部请求</div>
+        <button type="button" id="qr-gen" class="ghost small">生成二维码</button>
+      </div>
+      <div class="usage">使用说明：电脑端推荐直接复制上方链接导入；手机端点击「生成二维码」后用客户端扫码。二维码只在点击时向你自建的 qr.tgds.eu.org 接口请求 SVG（内容仅为当前链接，level=M，尺寸 320），生成后点击二维码图片可全屏放大方便扫码。链接参数一旦变更，旧二维码作废，需重新点击生成。</div>
+      <div class="warn">安全提醒：本页面包含节点 UUID / 密码与代理账号密码明文。请勿截图外传或把面板地址与暗号发给他人；离开电脑前请点右上角「退出登录」结束会话。</div>
+    </aside>
+
+  </div>
+
+  <footer class="foot">
+    <span>SuperEdge Pro 节点配置系统 · 私有面板</span>
+    <span>服务端会话校验 · 空闲 15 分钟自动退出登录 · v__APP_VER__</span>
+  </footer>
+</main>
+
+<div id="tool-modal" class="tool-modal" aria-hidden="true">
+  <div class="tool-dialog" role="dialog" aria-modal="true" aria-labelledby="tm-title">
+    <div class="tm-head">
+      <div>
+        <h3 id="tm-title">Token 工具</h3>
+        <p class="tm-sub">纯浏览器本地计算，不发任何网络请求。策略串与 Token 双向实时同步，支持粘贴链接反向拆参、逐字段复制，并可一键应用到主面板直接生成链接。</p>
+      </div>
+      <button type="button" id="tm-close" class="ghost small" title="关闭工具弹窗（也可按 Esc，焦点在输入框时需按两次）">关闭</button>
+    </div>
+
+    <div class="tm-tabs" role="tablist" aria-label="Token 工具模式">
+      <button type="button" id="tm-tab-sync" class="tm-tab active" role="tab" aria-selected="true" aria-controls="tm-pane-sync">Token 双向同步</button>
+      <button type="button" id="tm-tab-parse" class="tm-tab" role="tab" aria-selected="false" aria-controls="tm-pane-parse">链接反向解析</button>
+    </div>
+
+    <div id="tm-pane-sync" class="tm-pane" role="tabpanel" aria-labelledby="tm-tab-sync">
+      <div class="field">
+        <label for="tm-uuid">密钥 UUID（编码与解码共用，默认本节点 UUID；改动时按最后编辑的一侧自动重算）</label>
+        <div class="out-row">
+          <input id="tm-uuid" type="text" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+          <button type="button" id="tm-reset-uuid" class="mini">本节点</button>
+        </div>
+      </div>
+
+      <div class="tm-builder">
+        <div class="tm-b-title">快捷组装（免手写参数键与百分号编码）</div>
+        <div class="tm-b-grid">
+          <div class="field">
+            <label for="tm-b-ll">传输档位</label>
+            <select id="tm-b-ll">
+              <option value="">不修改档位</option>
+              <option value="0">均衡 ll=0</option>
+              <option value="1">低延迟 ll=1</option>
+              <option value="2">高速下载 ll=2</option>
+              <option value="3">省流 ll=3</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tm-b-type">出站方式</label>
+            <select id="tm-b-type">
+              <option value="">不修改出站</option>
+              <option value="direct">纯直连（清除出站参数）</option>
+              <option value="s5">SOCKS5 备用（s5）</option>
+              <option value="h">HTTP 备用（h）</option>
+              <option value="ip">proxyip 中转（ip）</option>
+              <option value="g5">SOCKS5 全局（g5）</option>
+              <option value="gh">HTTP 全局（gh）</option>
+            </select>
+          </div>
+        </div>
+        <div class="out-row">
+          <input id="tm-b-val" type="text" autocomplete="off" spellcheck="false" placeholder="粘贴代理链接（如 socks5://user:pass@1.2.3.4:1080）或纯 host:port">
+          <button type="button" id="tm-b-add" class="ghost small">写入策略串</button>
+        </div>
+        <p class="tm-hint" id="tm-b-hint">同名参数会被覆盖；选「纯直连」会清除所有出站参数。若新旧参数互斥（如全局与备用混写），下方校验结果会立即标红提醒。</p>
+      </div>
+
+      <div class="field">
+        <div class="tm-label-row">
+          <label for="tm-strategy" class="tm-label">策略串（可直接写原始代理地址，无需手动 URL 编码）</label>
+          <span>
+            <button type="button" id="tm-from-form" class="mini">导入主面板当前配置</button>
+            <button type="button" id="tm-clear" class="mini">清空</button>
+          </span>
+        </div>
+        <textarea id="tm-strategy" rows="2" spellcheck="false" placeholder="例如：ll=2&s5=socks5://user:pass@1.2.3.4:1080 或 g5=socks5://1.2.3.4:1080"></textarea>
+        <p class="tm-hint">可用键：ll 表示传输档位（0–3）；s5 或 socks5 表示 SOCKS5 备用；h 或 http 表示 HTTP 备用；ip 或 proxyip 表示 proxyip 中转；g5 表示 SOCKS5 全局；gh 表示 HTTP 全局。密码中的 @、中文等特殊字符可直接写原文；编码时自动生成标准查询串写入下方 Token。也可以反过来直接修改下方 Token。</p>
+      </div>
+
+      <div class="field">
+        <div class="tm-label-row">
+          <label for="tm-token" class="tm-label">Token（粘贴或修改这里，会立即解码并覆盖上方策略串）</label>
+          <span>
+            <button type="button" id="tm-copy-plain" class="mini">复制策略串</button>
+            <button type="button" id="tm-copy-token" class="mini">复制 Token</button>
+          </span>
+        </div>
+        <textarea id="tm-token" rows="3" spellcheck="false" placeholder="输入策略串后自动生成，或粘贴 Token 反向解码"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="tm-path-prefix">预览所用接入路径前缀（默认取主面板当前选中路径，也可手动输入其他前缀）</label>
+        <input id="tm-path-prefix" type="text" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div class="field">
+        <div class="tm-label-row"><label for="tm-fullpath" class="tm-label">完整 Path（路径前缀 / Token ?ed=2560，可直接填进客户端 Path）</label><button type="button" id="tm-copy-path" class="mini">复制 Path</button></div>
+        <input id="tm-fullpath" type="text" readonly spellcheck="false">
+      </div>
+
+      <div class="field">
+        <div class="tm-label-row"><label for="tm-link" class="tm-label">节点链接预览（沿用主面板当前协议、节点凭据与服务器地址）</label><button type="button" id="tm-copy-link" class="mini">复制链接</button></div>
+        <input id="tm-link" type="text" readonly spellcheck="false">
+      </div>
+
+      <div class="field">
+        <div id="tm-verdict" class="tm-verdict info">正在初始化…</div>
+        <div class="tm-meta" id="tm-meta"></div>
+        <div class="tm-label-row"><span class="tm-label">参数明细与规则校验（规则与服务端一致）</span><button type="button" id="tm-eye" class="mini" hidden>显示凭据</button></div>
+        <div id="tm-detail" class="tm-detail"></div>
+      </div>
+
+      <div class="tm-applybar">
+        <div>
+          <button type="button" id="tm-apply" class="primary">应用到主面板并生成链接</button>
+          <p class="tm-hint" id="tm-apply-status">把策略串里的档位、出站方式、代理地址与账号密码、接入前缀写入主面板卡片（会覆盖当前填写内容），自动勾选 Path Token 并立即生成链接。</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tm-pane-parse" class="tm-pane" role="tabpanel" aria-labelledby="tm-tab-parse" hidden>
+      <div class="field">
+        <div class="tm-label-row">
+          <label for="rp-input" class="tm-label">粘贴节点链接（vless:// 或 trojan://），也兼容完整 Path 或纯 Token</label>
+          <button type="button" id="rp-clear" class="mini">清空</button>
+        </div>
+        <textarea id="rp-input" rows="3" spellcheck="false" placeholder="vless://uuid@example.com:443?security=tls&type=ws&path=...#备注"></textarea>
+        <p class="tm-hint" id="rp-hint">VLESS 链接会自动使用其 UUID 作为解码密钥；Trojan 链接不含 UUID，沿用「Token 双向同步」页签里的密钥 UUID（默认本节点 UUID）。所有解析均在本地完成。</p>
+      </div>
+
+      <div class="field">
+        <div id="rp-verdict" class="tm-verdict info">粘贴链接后自动拆分字段并解码 Token。</div>
+        <div class="tm-meta" id="rp-meta"></div>
+
+        <div class="rp-list">
+          <div class="rp-item"><span class="rp-k">协议</span><input id="rp-v-proto" class="rp-val" type="text" readonly><button type="button" id="rp-c-proto" class="mini">复制</button></div>
+          <div class="rp-item"><span class="rp-k">UUID / 密码</span><input id="rp-v-cred" class="rp-val" type="text" readonly><button type="button" id="rp-c-cred" class="mini">复制</button></div>
+          <div class="rp-item"><span class="rp-k">服务器地址:端口</span><input id="rp-v-server" class="rp-val" type="text" readonly><button type="button" id="rp-c-server" class="mini">复制</button></div>
+          <div class="rp-item"><span class="rp-k">SNI / WS Host</span><input id="rp-v-sni" class="rp-val" type="text" readonly><button type="button" id="rp-c-sni" class="mini">复制</button></div>
+          <div class="rp-item"><span class="rp-k">备注名称</span><input id="rp-v-name" class="rp-val" type="text" readonly><button type="button" id="rp-c-name" class="mini">复制</button></div>
+          <div class="rp-item"><span class="rp-k">接入路径前缀</span><input id="rp-v-prefix" class="rp-val" type="text" readonly><button type="button" id="rp-c-prefix" class="mini">复制</button></div>
+          <div class="rp-item"><span class="rp-k">Token 尾段</span><input id="rp-v-token" class="rp-val" type="text" readonly><button type="button" id="rp-c-token" class="mini">复制</button></div>
+          <div class="rp-item"><span class="rp-k">策略串</span><input id="rp-v-strategy" class="rp-val" type="text" readonly><button type="button" id="rp-c-strategy" class="mini">复制</button></div>
+        </div>
+
+        <div class="tm-label-row" style="margin-top:12px"><span class="tm-label">策略参数明细与校验</span><button type="button" id="rp-eye" class="mini" hidden>显示凭据</button></div>
+        <div id="rp-detail" class="tm-detail"></div>
+      </div>
+
+      <div class="tm-applybar">
+        <div class="tm-actions">
+          <button type="button" id="rp-to-sync" class="ghost">送到双向同步页继续改</button>
+          <button type="button" id="rp-apply" class="primary">应用到主面板并生成链接</button>
+        </div>
+        <p class="tm-hint" id="rp-backfill-note">「送到双向同步页」会把解码出的策略串放入「Token 双向同步」页签实时重编码（普通查询串链接可借此一键转成 Path Token）。「应用到主面板并生成链接」会覆盖主面板当前表单，自动设置 Path Token 开关并重新生成链接。</p>
+      </div>
+    </div>
+
+    <div class="tm-foot-note">安全提醒：Token 使用 UUID 做 XOR 混淆，不是强加密。拿到 VLESS 链接的人可以还原出其中的代理密码；校验通过只代表参数符合服务端路由与解析规则，不代表代理服务器当前在线。</div>
+  </div>
+</div>
+
+<div id="qr-zoom" class="qr-zoom" aria-hidden="true"><img alt="二维码放大"></div>
+<div id="panel-toast" class="toast" role="status" hidden></div>
+
+<!--__DATA__-->
+<!--__SCRIPT__-->
+</body>
+</html>

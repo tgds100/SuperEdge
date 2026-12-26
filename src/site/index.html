@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="观澜数据 - 实时数据采集与可观测性平台。指标、日志、链路追踪一体化，从数据接入到告警响应，全链路闭环只需一个平台。">
+<title>观澜数据 - 实时数据采集与可观测性平台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7a6f'/%3E%3Cpath d='M7 19c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page">
+
+<!-- ═══ 顶部导航 ═══ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="glg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>
+        <rect width="32" height="32" rx="8" fill="url(#glg)"/>
+        <path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M7 13.5c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3" stroke="rgba(255,255,255,.55)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      观澜数据
+    </a>
+    <nav>
+      <ul class="menu" id="menu">
+        <li><a href="index.html" class="active">首页</a></li>
+        <li><a href="products.html">产品</a></li>
+        <li><a href="docs.html">文档</a></li>
+        <li><a href="pricing.html">定价</a></li>
+        <li><a href="about.html">关于我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="help.html">帮助中心</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">免费开始</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ═══ Hero ═══ -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="pill"><span class="dot"></span>平台 v2.4 已发布 · 新增异常检测告警</span>
+        <span class="pill">通过信息安全等级保护三级认证</span>
+      </div>
+      <h1>让每一条数据，<em>都被人看见</em></h1>
+      <p class="lead">观澜数据是面向现代工程团队的实时数据采集与可观测性平台。指标、日志、链路追踪一体化，从数据接入到告警响应，全链路闭环只需一个平台。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="pricing.html">免费开始
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="docs.html">查看文档</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 数据条 ═══ -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat"><b>99.99%</b><span>服务可用性 SLA</span></div>
+        <div class="stat"><b>12ms</b><span>查询 P95 延迟</span></div>
+        <div class="stat"><b>8.2B</b><span>日均处理事件</span></div>
+        <div class="stat"><b>4,000+</b><span>接入团队</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 场景痛点对照 ═══ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">你可能正在经历</span>
+        <h2>监控出问题的那些时刻</h2>
+        <p>值得讨论的不是「要不要监控」，而是「出事那晚，能不能在几分钟内找到原因」。这是观测系统唯一需要回答的问题。</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain-item pain-old">
+          <span class="pain-tag">以前的做法</span>
+          <h3>告警响了，但不知道响在哪</h3>
+          <p>监控、日志、链路分散在三套系统。告警只告诉你「CPU 偏高」，值班同学要在四个标签页之间手工拼接同一条时间线，才能开始排查。</p>
+        </div>
+        <div class="pain-item pain-new">
+          <span class="pain-tag">用观澜</span>
+          <h3>告警直接指向那条出错的请求</h3>
+          <p>相关信号被收敛成一条可行动的事件，点击即展开关联日志与调用链拓扑，<b>从通知到定位平均 90 秒</b>，全程不跳出平台。</p>
+        </div>
+        <div class="pain-item pain-old">
+          <span class="pain-tag">以前的做法</span>
+          <h3>数据量涨上来就要重做架构</h3>
+          <p>标签基数一高、日志量一涨，就要重新分片、调保留策略、改写入层。每次扩容都是一次工程。</p>
+        </div>
+        <div class="pain-item pain-new">
+          <span class="pain-tag">用观澜</span>
+          <h3>按摄入量付费，容量自动伸缩</h3>
+          <p>列式存储配合自动降采样，热数据 P95 查询 <b>12ms</b>；写入节点水平扩展，无需分片规划，也无需为闲置容量付费。</p>
+        </div>
+        <div class="pain-item pain-old">
+          <span class="pain-tag">以前的做法</span>
+          <h3>告警太多，最后干脆静音</h3>
+          <p>三个系统各配一套规则，同一次故障收到十几条重复告警。值班同学关掉通知，真正的故障也一起被关掉了。</p>
+        </div>
+        <div class="pain-item pain-new">
+          <span class="pain-tag">用观澜</span>
+          <h3>一次故障，一条通知</h3>
+          <p>异常检测自动生成动态阈值，跨指标告警自动聚合。<b>通知量下降约 70%</b>，而真正需要处理的事件一条不落。</p>
+        </div>
+        <div class="pain-item pain-old">
+          <span class="pain-tag">以前的做法</span>
+          <h3>新人上手要一周</h3>
+          <p>三套系统的账号、权限、查询语言各不相同，交接一次观测系统的用法，往往比交接业务代码还久。</p>
+        </div>
+        <div class="pain-item pain-new">
+          <span class="pain-tag">用观澜</span>
+          <h3>一套查询语言，一份权限</h3>
+          <p>PromQL 兼容的查询语义贯穿指标、日志与链路，项目级 RBAC 覆盖全部数据。<b>新人第一天就能独立排查</b>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 核心能力 ═══ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">核心能力</span>
+        <h2>一个平台，覆盖观测全场景</h2>
+        <p>从采集、存储、查询到告警，每个环节都为大规模实时场景设计。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3>实时数据采集</h3>
+          <p>毫秒级数据摄入，支持 SDK、Agent、Kafka、HTTP 多种接入方式，自动水平扩展，无需预置容量。</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V4M16 20v-6M21 20H3"/></svg></div>
+          <h3>指标监控</h3>
+          <p>高基数指标存储，PromQL 兼容查询语言，自定义仪表盘与多维度下钻分析。</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+          <h3>日志检索</h3>
+          <p>全文检索与结构化解析，百亿级日志秒级定位，采集管道状态实时可观测。</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <h3>链路追踪</h3>
+          <p>分布式追踪与服务依赖拓扑自动绘制，跨服务性能瓶颈一眼定位。</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></div>
+          <h3>智能告警</h3>
+          <p>多通道通知与告警收敛，支持基于异常检测的动态阈值，告别阈值疲劳。</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+          <h3>开放 API</h3>
+          <p>完整的 REST 与 GraphQL API，平台所有能力均可编程接入，融入你的现有工作流。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 为什么是一个平台 ═══ -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">为什么是一个平台</span>
+        <h2>不是又一套需要运维的系统</h2>
+        <p>很多团队的第一反应是「我们自己搭一套就行」。搭起来容易，让它在三年后依然可信，难。</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></div>
+          <h3>一套语义</h3>
+          <p>指标、日志、链路共享同一套标签体系与查询语言。排障时不必在三个系统之间对齐时间戳、维度和采样口径。</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <h3>一份权限与一份账单</h3>
+          <p>项目级 RBAC 覆盖全部数据，按摄入量统一计费。没有跨系统对账，也不用为峰值容量常年付费。</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 01-3.4 0"/></svg></div>
+          <h3>一份值班上下文</h3>
+          <p>每条告警自带同一次故障的日志、调用链与近期变更，交接班时不必复述三套系统的状态。</p>
+        </div>
+      </div>
+      <div class="text-center mt-40">
+        <a class="btn btn-ghost btn-lg" href="products.html#compare">查看与自建方案的完整对比</a>
+      </div>
+      <div class="logo-strip mt-40">
+        <span class="lg"><i></i>云梯科技</span>
+        <span class="lg"><i></i>海序信息</span>
+        <span class="lg"><i></i>星河智联</span>
+        <span class="lg"><i></i>明谷医疗</span>
+        <span class="lg"><i></i>恒晟制造</span>
+        <span class="lg"><i></i>云脉出行</span>
+      </div>
+      <p class="text-center mt-24" style="color:var(--faint);font-size:13px">已有 4,000+ 团队接入；部分金融与政企客户因合规要求未公开名称</p>
+    </div>
+  </section>
+
+  <!-- ═══ 工作流 ═══ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">如何工作</span>
+        <h2>三步，让数据开始说话</h2>
+        <p>无需运维团队，无需预置基础设施。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>接入数据</h3>
+          <p>安装 SDK 或配置 Agent，三行代码开始上报。支持 Kubernetes、主流消息队列与云厂商数据源。</p>
+        </div>
+        <div class="step">
+          <h3>定义视图</h3>
+          <p>用仪表盘组织指标与日志，按团队、服务、环境维度切片，把关键信号放在同一块屏幕里。</p>
+        </div>
+        <div class="step">
+          <h3>响应变化</h3>
+          <p>配置告警规则与通知渠道，异常发生时自动聚合相关信号，直达值班人，缩短平均恢复时间。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 客户证言 ═══ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">客户怎么说</span>
+        <h2>观测做对之后的样子</h2>
+        <p>以下案例经客户授权披露，数据取自上线后前两个季度的统计。</p>
+      </div>
+      <div class="quotes">
+        <div class="quote">
+          <div class="quote-metric">MTTR 46 分钟 → 17 分钟</div>
+          <div class="quote-text">迁移前，一次支付超时要在 <b>Prometheus、Loki 和 Jaeger</b> 三个系统之间对齐时间戳，值班同学经常查到最后发现是同一次故障的三条告警。现在告警点开就带着上下文，交接班不再复述系统状态。</div>
+          <div class="quote-by">
+            <div class="quote-avatar">李</div>
+            <div>
+              <div class="quote-name">李维</div>
+              <div class="quote-role">云梯科技 · SRE 负责人</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote">
+          <div class="quote-metric">替代 3 套采集器 · 运维人力减半</div>
+          <div class="quote-text">等保与数据不出域是硬门槛，我们评估过五家方案。最终整套平台部署在自己的 VPC，<b>审计报告可以直接交给监管</b>，采集侧只保留一个 Agent，版本升级不再需要停机窗口。</div>
+          <div class="quote-by">
+            <div class="quote-avatar">陈</div>
+            <div>
+              <div class="quote-name">陈昱</div>
+              <div class="quote-role">海序信息 · 平台架构师</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote">
+          <div class="quote-metric">60 台主机 · 监控月账单 ¥0</div>
+          <div class="quote-text">公司 14 个人，运维由两名工程师兼职。免费版的额度足够覆盖全部业务指标，<b>过去一年两次线上故障都在 10 分钟内定位到原因</b>，值班不再是靠猜。</div>
+          <div class="quote-by">
+            <div class="quote-avatar">苏</div>
+            <div>
+              <div class="quote-name">苏晓</div>
+              <div class="quote-role">星河智联 · CTO</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="cta-band">
+        <h2>15 分钟完成第一次接入</h2>
+        <p>免费版包含 5GB 月度摄入额度与 7 天数据保留，无需信用卡。</p>
+        <div class="hero-cta">
+          <a class="btn btn-white btn-lg" href="pricing.html">免费开始</a>
+          <a class="btn btn-outline-white btn-lg" href="about.html#contact">联系销售</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ═══ 页脚 ═══ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="url(#glg)"/><path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+          观澜数据
+        </a>
+        <p>实时数据采集与可观测性平台，服务 4,000+ 工程团队。</p>
+        <span class="foot-status"><span class="dot"></span>所有系统正常运行</span>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="products.html#ingest">观澜采集</a>
+        <a href="products.html#insight">观澜洞察</a>
+        <a href="products.html#radar">观澜雷达</a>
+        <a href="pricing.html">定价</a>
+      </div>
+      <div class="foot-col">
+        <h4>资源</h4>
+        <a href="docs.html">开发文档</a>
+        <a href="docs.html#api">API 参考</a>
+        <a href="help.html">帮助中心</a>
+        <a href="status.html">服务状态</a>
+      </div>
+      <div class="foot-col">
+        <h4>公司</h4>
+        <a href="about.html">关于我们</a>
+        <a href="about.html#milestones">发展历程</a>
+        <a href="about.html#contact">联系我们</a>
+      </div>
+      <div class="foot-col">
+        <h4>法律</h4>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 观澜数据（上海）科技有限公司</span>
+      <span>沪ICP备2026104377号-1</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+<script>
+(function(){
+  var t=document.getElementById('menuToggle'),m=document.getElementById('menu');
+  if(!t||!m)return;
+  t.addEventListener('click',function(){m.classList.toggle('open');t.classList.toggle('open');});
+})();
+</script>
+</body>
+</html>

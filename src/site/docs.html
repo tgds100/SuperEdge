@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="观澜数据开发文档：快速开始、SDK 接入、查询语言、API 参考与最佳实践。">
+<title>文档 - 观澜数据</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7a6f'/%3E%3Cpath d='M7 19c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page">
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="glg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>
+        <rect width="32" height="32" rx="8" fill="url(#glg)"/>
+        <path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <path d="M7 13.5c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3" stroke="rgba(255,255,255,.55)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      </svg>
+      观澜数据
+    </a>
+    <nav>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="products.html">产品</a></li>
+        <li><a href="docs.html" class="active">文档</a></li>
+        <li><a href="pricing.html">定价</a></li>
+        <li><a href="about.html">关于我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="help.html">帮助中心</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">免费开始</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="section" style="padding-top:48px">
+  <div class="container">
+    <div class="doc-layout">
+
+      <!-- ═══ 侧边栏 ═══ -->
+      <aside class="doc-side">
+        <h4>入门</h4>
+        <a href="#quickstart" class="on">快速开始</a>
+        <a href="#prep">接入前准备</a>
+        <a href="#install">安装 SDK</a>
+        <a href="#concepts">核心概念</a>
+        <h4>数据接入</h4>
+        <a href="#metrics">上报指标</a>
+        <a href="#logs">上报日志</a>
+        <a href="#tracing">链路追踪</a>
+        <h4>查询</h4>
+        <a href="#query">查询语言</a>
+        <a href="#api">API 参考</a>
+        <h4>限制与参考</h4>
+        <a href="#limits">配额与限流</a>
+        <a href="#sdks">SDK 语言支持</a>
+        <h4>其他</h4>
+        <a href="help.html">常见问题</a>
+        <a href="status.html">服务状态</a>
+      </aside>
+
+      <!-- ═══ 正文 ═══ -->
+      <article class="doc-body">
+        <h1>快速开始</h1>
+        <p class="lead">三行代码，把第一个指标送上观澜数据。本文使用 Node.js SDK，其他语言请参考对应 SDK 章节。</p>
+
+        <h2 id="prep">1. 接入前准备</h2>
+        <p>开始之前，确认这三件事已经就绪：</p>
+        <ul>
+          <li><b>一个观澜项目</b>：提交邮箱后由人工开通（工作日平均 10 分钟），开通邮件内含控制台访问地址。</li>
+          <li><b>一个 API Key</b>：在控制台「设置 - 密钥管理」创建，可随时轮换。请通过环境变量注入，不要写入代码仓库。</li>
+          <li><b>出网连通</b>：需要能访问下表中的接入地址，防火墙无需开放入站端口。</li>
+        </ul>
+        <table class="spec-table mt-24">
+          <tr><th>地址</th><th>用途</th><th>协议</th></tr>
+          <tr><td>ingest.guanlan-data.com:443</td><td>指标、日志与链路数据上报</td><td>HTTPS / gRPC / OTLP</td></tr>
+          <tr><td>api.guanlan-data.com:443</td><td>查询与管理 API</td><td>HTTPS</td></tr>
+          <tr><td>console.guanlan-data.com</td><td>控制台</td><td>HTTPS</td></tr>
+        </table>
+        <div class="doc-note">建议先接入一个非核心服务的 5 - 10 个指标，确认链路通畅、标签口径正确后再全量接入。接入过程中遇到问题，可参考<a href="help.html">帮助中心</a>的排查清单。</div>
+
+        <h2 id="install">2. 安装 SDK</h2>
+        <p>推荐使用包管理器安装官方 SDK：</p>
+        <div class="code-block"><pre><span class="cmt"># npm</span>
+<span class="cmd">npm</span> install @guanlan/sdk
+
+<span class="cmt"># pnpm</span>
+<span class="cmd">pnpm</span> add @guanlan/sdk</pre></div>
+
+        <h2 id="quickstart">3. 初始化客户端</h2>
+        <p>在控制台创建项目并复制 API Key，然后在应用入口初始化：</p>
+        <div class="code-block"><pre><span class="kw" style="color:#7dd3c8">import</span> { Guanlan } <span class="kw" style="color:#7dd3c8">from</span> <span class="str">'@guanlan/sdk'</span>;
+
+<span class="kw" style="color:#7dd3c8">const</span> gl = <span class="kw" style="color:#7dd3c8">new</span> Guanlan({
+  apiKey: process.env.GUANLAN_API_KEY,
+  service: <span class="str">'order-api'</span>,        <span class="cmt">// 服务名，作为默认标签</span>
+  environment: <span class="str">'production'</span>,
+});</pre></div>
+        <div class="doc-note">API Key 请通过环境变量注入，不要硬编码在代码仓库中。控制台支持一键轮换 Key。</div>
+
+        <h2 id="metrics">4. 上报第一个指标</h2>
+        <div class="code-block"><pre>gl.metric(<span class="str">'order.created'</span>, 1, {
+  channel: <span class="str">'app'</span>,
+  region: <span class="str">'cn-shanghai'</span>,
+});
+
+<span class="cmt">// 计数器、直方图、仪表盘均支持</span>
+gl.metric(<span class="str">'checkout.duration'</span>, 342, { unit: <span class="str">'ms'</span> });</pre></div>
+        <p>上报是异步批量的，SDK 默认每 5 秒或累计 500 条刷新一次，不会阻塞业务线程。</p>
+
+        <h2 id="logs">5. 上报日志</h2>
+        <p>日志与指标走同一条采集管道，已有 OpenTelemetry Collector 的环境可以直接转发：</p>
+        <div class="code-block"><pre>gl.log(<span class="str">'order.failed'</span>, {
+  level: <span class="str">'error'</span>,
+  service: <span class="str">'order-api'</span>,
+  traceId: ctx.traceId,   <span class="cmt">// 关联后可从日志直达调用链</span>
+  detail: { orderId, reason: <span class="str">'payment_timeout'</span> },
+});</pre></div>
+        <p>单条日志上限 256 KB，超出部分会被截断并计入上报失败计数。结构化字段自动建立索引，正文内容走全文检索。</p>
+
+        <h2 id="tracing">6. 链路追踪</h2>
+        <div class="code-block"><pre><span class="cmt">// 入口创建 span，SDK 自动传播 W3C traceparent</span>
+await gl.trace(<span class="str">'checkout'</span>, async (span) =&gt; {
+  span.setAttribute(<span class="str">'cart.items'</span>, cart.length);
+  const order = await span.child(<span class="str">'order.create'</span>, createOrder);
+  await span.child(<span class="str">'payment.charge'</span>, () =&gt; charge(order));
+});</pre></div>
+        <div class="doc-note">自动埋点覆盖常见 HTTP、gRPC 与数据库客户端，无需改动业务调用结构；若已有 OpenTelemetry SDK，链路数据会在观澜侧与现有 trace 合并。</div>
+
+        <h2 id="query">7. 查询语言</h2>
+        <p>查询语言兼容 PromQL，你可以直接用熟悉的语法：</p>
+        <div class="code-block"><pre><span class="cmt"># 最近 1 小时各渠道的下单量</span>
+sum by (channel) (
+  increase(order_created_total{service=<span class="str">"order-api"</span>}[1h])
+)</pre></div>
+
+        <h2 id="api">8. API 参考</h2>
+        <p>所有控制台能力均开放 REST API。基地址为 <code>https://api.guanlan-data.com/v2</code>，认证使用 <code>Authorization: Bearer &lt;API_KEY&gt;</code>。</p>
+        <div class="code-block"><pre><span class="cmt"># 查询指标</span>
+<span class="cmd">curl</span> https://api.guanlan-data.com/v2/metrics/query \
+  -H <span class="str">"Authorization: Bearer $GUANLAN_API_KEY"</span> \
+  -d <span class="str">'query=sum(rate(order_created_total[5m]))'</span></pre></div>
+
+        <table class="spec-table mt-24">
+          <tr><th>端点</th><th>方法</th><th>说明</th></tr>
+          <tr><td>/v2/metrics/query</td><td>POST</td><td>PromQL 即时查询</td></tr>
+          <tr><td>/v2/metrics/ingest</td><td>POST</td><td>批量上报指标</td></tr>
+          <tr><td>/v2/logs/search</td><td>POST</td><td>日志全文检索</td></tr>
+          <tr><td>/v2/alerts/rules</td><td>GET / POST</td><td>告警规则管理</td></tr>
+        </table>
+
+        <h2 id="limits">9. 配额与限流</h2>
+        <p>以下为默认限制，企业版可按需调整：</p>
+        <table class="spec-table mt-24">
+          <tr><th>项目</th><th>免费版</th><th>专业版</th><th>企业版</th></tr>
+          <tr><td>写入限流</td><td>20 QPS</td><td>500 QPS</td><td>按需调整</td></tr>
+          <tr><td>查询限流</td><td>50 QPS</td><td>1,000 QPS</td><td>按需调整</td></tr>
+          <tr><td>单次批量</td><td colspan="3">指标与日志单次最多 1,000 条；单条日志上限 256 KB</td></tr>
+          <tr><td>标签基数</td><td colspan="3">单个指标建议不超过 100 个标签值，超出后会计入基数告警</td></tr>
+          <tr><td>最小采样间隔</td><td colspan="3">10 秒，低于该间隔的采集请求会被拒绝</td></tr>
+          <tr><td>超出配额</td><td colspan="3">按 ¥0.35/GB 继续计费，不会停止服务</td></tr>
+        </table>
+        <p>用量在控制台「用量」页实时更新（每小时同步一次），达到 80% 额度时邮件提醒，并可设置月度预算上限。</p>
+
+        <h2 id="sdks">10. SDK 语言支持</h2>
+        <table class="spec-table mt-24">
+          <tr><th>语言</th><th>安装包</th><th>最低版本</th><th>支持能力</th></tr>
+          <tr><td>Java</td><td><code>com.guanlan:sdk</code></td><td>2.0</td><td>指标 / 日志 / 链路</td></tr>
+          <tr><td>Go</td><td><code>github.com/guanlan/sdk-go</code></td><td>v2.0.0</td><td>指标 / 日志 / 链路</td></tr>
+          <tr><td>Python</td><td><code>guanlan-sdk</code></td><td>2.0</td><td>指标 / 日志 / 链路</td></tr>
+          <tr><td>Node.js</td><td><code>@guanlan/sdk</code></td><td>2.0</td><td>指标 / 日志</td></tr>
+          <tr><td>Rust</td><td><code>guanlan-sdk</code></td><td>2.0</td><td>指标</td></tr>
+          <tr><td>任意语言</td><td>OpenTelemetry Collector / OTLP HTTP</td><td>—</td><td>指标 / 日志 / 链路</td></tr>
+        </table>
+        <div class="doc-note">没有合适的语言时，直接用 OTLP HTTP 推送即可，无需等待官方 SDK。接入端点见<a href="#prep">接入前准备</a>。</div>
+
+        <h2 id="concepts">11. 核心概念</h2>
+        <ul>
+          <li><b>项目（Project）</b>：资源与权限的顶层边界，通常对应一个团队或一个业务线。</li>
+          <li><b>服务（Service）</b>：数据归属的最小单元，建议与部署单元一一对应。</li>
+          <li><b>仪表盘（Dashboard）</b>：图表的集合，支持变量模板与下钻联动。</li>
+          <li><b>事件（Event）</b>：一次告警的完整生命周期，包含聚合后的相关信号。</li>
+        </ul>
+
+        <h2 id="next">12. 下一步</h2>
+        <ul>
+          <li>接入 <a href="products.html#radar">观澜雷达</a>，为关键指标配置第一条告警；</li>
+          <li>已有 Prometheus / Grafana？从<a href="products.html#migrate">迁移指南</a>开始，多数团队两周内完成；</li>
+          <li>遇到问题？<a href="help.html">帮助中心</a>或提交工单，工作日 2 小时内响应。</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="url(#glg)"/><path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
+          观澜数据
+        </a>
+        <p>实时数据采集与可观测性平台，服务 4,000+ 工程团队。</p>
+        <span class="foot-status"><span class="dot"></span>所有系统正常运行</span>
+      </div>
+      <div class="foot-col">
+        <h4>产品</h4>
+        <a href="products.html#ingest">观澜采集</a>
+        <a href="products.html#insight">观澜洞察</a>
+        <a href="products.html#radar">观澜雷达</a>
+        <a href="pricing.html">定价</a>
+      </div>
+      <div class="foot-col">
+        <h4>资源</h4>
+        <a href="docs.html">开发文档</a>
+        <a href="docs.html#api">API 参考</a>
+        <a href="help.html">帮助中心</a>
+        <a href="status.html">服务状态</a>
+      </div>
+      <div class="foot-col">
+        <h4>公司</h4>
+        <a href="about.html">关于我们</a>
+        <a href="about.html#milestones">发展历程</a>
+        <a href="about.html#contact">联系我们</a>
+      </div>
+      <div class="foot-col">
+        <h4>法律</h4>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 观澜数据（上海）科技有限公司</span>
+      <span>沪ICP备2026104377号-1</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+<script>
+(function(){
+  var t=document.getElementById('menuToggle'),m=document.getElementById('menu');
+  if(!t||!m)return;
+  t.addEventListener('click',function(){m.classList.toggle('open');t.classList.toggle('open');});
+})();
+</script>
+</body>
+</html>
