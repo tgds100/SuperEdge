@@ -29,7 +29,7 @@
 
 SuperEdge 是一个跑在 Cloudflare Workers 上的单文件代理节点网关，支持 VLESS / Trojan 双协议与 WebSocket over TLS 传输，自带可视化管理面板和完整的伪装站点。运行时零第三方依赖，不需要绑定 KV、不需要配置环境变量、也不用 wrangler，把一个 `_worker.js` 粘贴到 Cloudflare Workers 在线编辑器里就能部署完成。
 
-仓库名为 `SuperEdge`，当前版本宣传名为 **SuperEdge Pro**（本地源码文件夹叫 `SuperEdge-Pro` 也不影响使用，仓库名与目录名均以 `SuperEdge` 为准）。
+仓库名为 `SuperEdge`，当前版本为 **SuperEdge Pro v2系列** 增强更新版（本地源码文件夹叫 `SuperEdge-Pro` 也不影响使用，仓库名与目录名均以 `SuperEdge` 为准）。
 
 > **重要提示：关于预置凭据与正式使用**
 > 仓库根目录自带的 `_worker.js` 是预编译好的产物，它使用的凭据是构建时随机生成的一套**公开示例凭据**，记录在 [`build/credentials.json`](build/credentials.json) 里，任何人都可以看到，因此仅适合直接拿来体验。
@@ -46,7 +46,7 @@ SuperEdge 是一个跑在 Cloudflare Workers 上的单文件代理节点网关�
 
 | 项目 | 说明 |
 |---|---|
-| 仓库 | `SuperEdge`（当前 Pro 版宣传名 SuperEdge Pro） |
+| 仓库 | `SuperEdge`（当前 SuperEdge Pro v2系列） |
 | 协议 | VLESS / Trojan（共用同一接入路径，服务端按首包自动识别） |
 | 传输 | WebSocket over TLS（`ws` / `wss`） |
 | 运行平台 | Cloudflare Workers |
@@ -81,7 +81,7 @@ SuperEdge 是一个跑在 Cloudflare Workers 上的单文件代理节点网关�
 
 ![伪装站点首页](docs/assets/site.png)
 
-> 上面两张截图分别由 `panel-preview.html`（演示凭据）与 `index/` 本地预览站点渲染，不包含任何真实凭据。门面品牌「SuperBuddy（超伴智能科技（武汉）有限公司）」及页面内容均为虚构示例，仅用于伪装展示。
+> 上面两张截图分别由 `panel-preview.html`（演示凭据）与 `index/` 本地预览站点渲染，不包含任何真实节点信息。门面品牌仅用于展示。
 
 <a name="quick-start"></a>
 ## 快速开始
@@ -97,7 +97,7 @@ SuperEdge 是一个跑在 Cloudflare Workers 上的单文件代理节点网关�
 ### 路线 A：不装任何软件，直接体验预编译产物（最快）
 
 1. 打开本仓库根目录的 [`_worker.js`](_worker.js)，全选复制。
-2. 登录 Cloudflare，进入 Workers & Pages，新建一个 Worker。
+2. 登录 Cloudflare，进入 Workers & Pages，新建一个 Worker。（✅推荐：通过 Pages 方式部署最安全）
 3. 进入该 Worker 的「编辑代码」页面，全选删除编辑器里的默认代码，粘贴 `_worker.js` 全文，点击「部署」。
 4. 打开 [`build/credentials.json`](build/credentials.json) 查看这套预编译产物配套的四项凭据（它是构建时随机生成的公开示例凭据）。
 5. 浏览器访问面板入口：
@@ -137,15 +137,15 @@ Windows 用户也可以直接双击 `build\打包.bat`。打包成功后会看�
 
 打包器每次都会随机生成一套全新的凭据，注入到新的 `_worker.js` 顶部并同步写入新的 `build/credentials.json`。随后：
 
-1. 把新生成的 `_worker.js` 粘贴到 Cloudflare Workers 部署（步骤同路线 A）。
+1. 把新生成的 `_worker.js` 粘贴到 Cloudflare Workers & Pages，推荐 Pages 方式部署，实测使用规避触发滥用警告⚠️（步骤同路线 A）。
 2. 打开新的 `build/credentials.json` 记下 `panelKey` 与 `panelPin`。
 3. 访问 `https://<你的 Worker 域名>/?panel=<panelKey>` 登录面板，生成你自己的节点链接。
 
 > 每次重新打包都会换一组新凭据，旧的节点链接和旧的面板入口会立即失效；请把 `_worker.js` 与同一批次的 `build/credentials.json` 成对保存。更多细节、常见问题与找回凭据的方法见 [`build/打包工具.md`](build/打包工具.md)。
 
-### 可选：绑定自己的域名
+### 域名：绑定自己的域名
 
-不绑定也能用默认的 `*.workers.dev` 域名。若默认域名访问受限，可以在 Cloudflare 该 Worker 的「设置 → 域与路由」里添加自定义域名，伪装站与客户端都直接使用该域名，无需改代码或重新打包。
+必须绑定已经托管在 Cloudflare 上的域名。可以在 计算> Worker & Pages 的「设置 → 域与路由」里添加自定义域名，伪装站与客户端都直接使用该域名，无需改代码或重新打包。
 
 <a name="credentials"></a>
 ## 凭据与打包
@@ -158,6 +158,8 @@ Windows 用户也可以直接双击 `build\打包.bat`。打包成功后会看�
 | `pass` | Trojan 节点密码 | 16 位随机串 | Trojan 分享链接 / 客户端密码 |
 | `panelKey` | 面板入口暗号 | 16 位随机串 | 网址 `https://<域名>/?panel=<panelKey>` |
 | `panelPin` | 面板登录口令 | 16 位随机串 | 面板登录页输入 |
+
+✅ 这四项凭据可以手动填入，必须长度 ≥ 8 的字母数字大小写混合。可以通过 [`随机密码生成工具网站`](https://suijimimashengcheng.bmcx.com/) 生成
 
 四条规则请记清：
 
