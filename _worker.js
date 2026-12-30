@@ -5,11 +5,11 @@ const __APP_VERSION = '2.2.0';
 const APP_VERSION = '2.2.0';
 
 const CFG = {
-  id: '76c19ba2-fe31-49ab-a115-f909026284f8',
-  pass: 'vEGJPfSxUXsx5753',
+  id: '84f07c1a-a99b-414e-9554-bfd6c97d798b',
+  pass: 'fQSngyM6NZKNVjAr',
 
-  panelKey: '2MXh9zRm2Lbgzepz',
-  panelPin: 'b6XXzK9FfNAdAA5R',
+  panelKey: 'kou7bSZ8i4XQEmdf',
+  panelPin: 'YGtSANyK6cdVZbNb',
 
   pathPrefix: [
     '/api/v1/chat',
