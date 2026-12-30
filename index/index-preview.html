@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SuperBuddy - 多模态大模型公司。旗舰模型 SuperBuddy-V5：256K 上下文，文本、图像、音频、视频全模态理解，V5-Mini 免费开放。">
+<title>SuperBuddy - 多模态大模型 · 懂你所见，伴你所想</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M16 8l1.7 4.3L22 14l-4.3 1.7L16 20l-1.7-4.3L10 14l4.3-1.7z' fill='white'/%3E%3Ccircle cx='22.5' cy='9.5' r='1.6' fill='rgba(255,255,255,.75)'/%3E%3C/svg%3E">
+<style>
+/* ═══ SuperBuddy · 门面站全局样式（预览版，最终版将拆入 css/style.css） ═══ */
+:root{
+  --brand:#4f46e5; --brand-2:#7c3aed; --brand-deep:#4338ca;
+  --brand-soft:#eef2ff; --brand-line:#c7d2fe;
+  --ink:#1f2437; --muted:#5b6474; --faint:#98a2b3;
+  --line:#e8eaf1; --bg:#ffffff; --bg-soft:#f8f9fc; --bg-soft2:#f1f3f9;
+  --grad:linear-gradient(135deg,#4f46e5,#7c3aed);
+  --shadow:0 1px 3px rgba(30,27,75,.06),0 1px 2px rgba(30,27,75,.04);
+  --shadow-md:0 4px 16px rgba(30,27,75,.08);
+  --shadow-lg:0 16px 40px rgba(30,27,75,.12);
+  --r:8px; --r-lg:14px; --r-full:999px;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Cascadia Code,Consolas,"Courier New",monospace;
+  --maxw:1080px; --header-h:60px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+svg{vertical-align:middle}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.page{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+.section{padding:72px 0}
+.section-soft{background:var(--bg-soft)}
+.section-head{max-width:640px;margin:0 auto 48px;text-align:center}
+.eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--brand);background:var(--brand-soft);border-radius:var(--r-full);padding:4px 12px;margin-bottom:14px}
+.section-head h2{font-size:26px;line-height:1.35;font-weight:700}
+.section-head p{margin-top:12px;color:var(--muted)}
+.mt-24{margin-top:24px}.mt-40{margin-top:40px}
+.text-center{text-align:center}
+
+/* ── 导航 ── */
+.site-header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-wrap{display:flex;align-items:center;gap:24px;height:var(--header-h)}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:16px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand .logo{width:26px;height:26px;flex:none}
+.menu{display:flex;gap:4px;list-style:none;margin-left:8px}
+.menu a{display:block;padding:6px 13px;border-radius:var(--r);color:var(--muted);text-decoration:none;font-size:13.5px;transition:color .15s,background .15s}
+.menu a:hover{color:var(--ink);background:var(--bg-soft2)}
+.menu a.active{color:var(--brand);background:var(--brand-soft);font-weight:500}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:var(--r);width:36px;height:36px;cursor:pointer;color:var(--ink);align-items:center;justify-content:center}
+.menu-toggle svg{width:18px;height:18px}
+
+/* ── 按钮 ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:var(--r);font-size:13.5px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s;border:1px solid transparent;white-space:nowrap}
+.btn svg{width:15px;height:15px;flex:none}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:var(--shadow)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-ghost:hover{border-color:var(--brand-line);background:var(--bg-soft)}
+.btn-white{background:#fff;color:var(--brand);font-weight:600}
+.btn-white:hover{background:var(--brand-soft)}
+.btn-outline-white{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-outline-white:hover{background:rgba(255,255,255,.12)}
+.btn-lg{padding:11px 24px;font-size:14px}
+.btn-sm{padding:6px 14px;font-size:13px}
+
+/* ── Hero ── */
+.hero{padding:84px 0 64px;background:
+  radial-gradient(600px 300px at 15% 0%,rgba(124,58,237,.08),transparent 70%),
+  radial-gradient(600px 300px at 85% 10%,rgba(79,70,229,.10),transparent 70%)}
+.badge-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:var(--r-full);padding:5px 14px;box-shadow:var(--shadow)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#10b981;flex:none}
+.hero h1{font-size:42px;line-height:1.25;font-weight:800;text-align:center;letter-spacing:.01em}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{max-width:620px;margin:18px auto 0;text-align:center;color:var(--muted);font-size:15px}
+.hero-cta{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.hero-note{margin-top:14px;text-align:center;color:var(--faint);font-size:12.5px}
+
+/* ── 代码示例卡 ── */
+.code-card{max-width:720px;margin:44px auto 0;background:#16182b;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden}
+.code-head{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.code-head i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.code-head .fname{margin-left:8px;font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.55)}
+.code-body{padding:18px 20px;font-family:var(--mono);font-size:12.5px;line-height:1.8;color:#d5d9ec;white-space:pre;overflow-x:auto}
+.code-body .c1{color:#8be9a4}.code-body .c2{color:#9aa4ff}.code-body .c3{color:#c792ea}.code-body .c4{color:#f6c177}.code-body .cm{color:#5c638a}
+
+/* ── 数据条 ── */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:28px 0}
+.stat{text-align:center}
+.stat b{display:block;font-size:24px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:12.5px}
+
+/* ── 卡片网格 ── */
+.grid{display:grid;gap:18px}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.card h3{font-size:15.5px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:13px}
+.card .icon{width:38px;height:38px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card .icon svg{width:19px;height:19px}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13px}
+.card ul li{margin:3px 0}
+
+/* ── V5 模型矩阵 ── */
+.model-card{position:relative;display:flex;flex-direction:column}
+.model-tier{position:absolute;top:14px;right:14px;font-size:11px;font-weight:600;border-radius:var(--r-full);padding:3px 10px}
+.tier-flag{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.tier-flagship{background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand-line)}
+.tier-speed{background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0}
+.tier-free{background:#ecfdf5;color:#059669;border:1px solid #a7f3d0}
+.model-name{font-size:17px;font-weight:800;letter-spacing:.01em}
+.model-sub{color:var(--faint);font-size:12px;margin-bottom:10px}
+.model-chip{display:inline-block;font-size:11.5px;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:2px 8px;margin:0 6px 6px 0}
+.model-desc{color:var(--muted);font-size:13px;margin-top:8px;flex:1}
+
+/* ── 双算力对比 ── */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.duo-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow)}
+.duo-card h3{font-size:16px;display:flex;align-items:center;gap:9px}
+.duo-card .tagline{color:var(--faint);font-size:12px;margin-top:2px;font-weight:400}
+.duo-card ul{list-style:none;margin-top:14px}
+.duo-card ul li{display:flex;gap:9px;color:var(--muted);font-size:13px;margin:8px 0}
+.duo-card ul li svg{width:15px;height:15px;color:var(--brand);flex:none;margin-top:3px}
+.duo-same{margin:18px auto 0;max-width:720px;text-align:center;color:var(--faint);font-size:12.5px}
+.duo-same b{color:var(--muted)}
+
+/* ── 开源区 ── */
+.oss-band{background:linear-gradient(135deg,#1e1b4b,#312e81);border-radius:var(--r-lg);padding:36px 32px;color:#fff;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;box-shadow:var(--shadow-lg)}
+.oss-band h3{font-size:20px;margin-bottom:10px}
+.oss-band p{color:rgba(255,255,255,.72);font-size:13.5px}
+.oss-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.oss-num{text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 8px}
+.oss-num b{display:block;font-size:20px;font-weight:800}
+.oss-num span{font-size:11.5px;color:rgba(255,255,255,.65)}
+
+/* ── 三步接入 ── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow);position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--mono);font-size:13px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:8px;padding:3px 9px;display:inline-block;margin-bottom:12px}
+.step h3{font-size:15.5px;margin-bottom:8px}
+.step p{color:var(--muted);font-size:13px}
+
+/* ── 证言 ── */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quote{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:var(--shadow)}
+.quote-metric{font-size:13px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:8px;padding:6px 10px;display:inline-block;margin-bottom:12px}
+.quote-text{color:var(--muted);font-size:13px}
+.quote-by{display:flex;align-items:center;gap:10px;margin-top:16px}
+.quote-avatar{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
+.quote-name{font-size:13px;font-weight:600}
+.quote-role{font-size:12px;color:var(--faint)}
+
+/* ── CTA ── */
+.cta-band{background:var(--grad);border-radius:var(--r-lg);padding:52px 32px;text-align:center;color:#fff;box-shadow:var(--shadow-lg)}
+.cta-band h2{font-size:24px;margin-bottom:10px}
+.cta-band p{color:rgba(255,255,255,.8);font-size:14px}
+.cta-band .hero-cta{margin-top:26px}
+
+/* ── 页脚 ── */
+.site-footer{border-top:1px solid var(--line);background:var(--bg-soft);padding:44px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:24px}
+.foot-brand p{color:var(--muted);font-size:12.5px;margin:10px 0 14px;max-width:240px}
+.foot-status{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#059669;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:var(--r-full);padding:4px 12px}
+.foot-status .dot{width:7px;height:7px;border-radius:50%;background:#10b981}
+.foot-col h4{font-size:13px;margin-bottom:12px}
+.foot-col a{display:block;color:var(--muted);text-decoration:none;font-size:12.5px;margin:7px 0}
+.foot-col a:hover{color:var(--brand)}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);margin-top:30px;padding-top:18px;color:var(--faint);font-size:12px}
+
+/* ── 响应式 ── */
+@media (max-width:900px){
+  .grid-4,.grid-3{grid-template-columns:repeat(2,1fr)}
+  .duo,.oss-band{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .quotes,.steps{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+}
+@media (max-width:640px){
+  .menu{display:none;position:absolute;top:var(--header-h);left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px}
+  .menu.open{display:flex}
+  .menu-toggle{display:inline-flex}
+  .grid-4,.grid-3{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+  .nav-actions .btn-ghost{display:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══ 顶部导航 ═══ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+        <rect width="32" height="32" rx="8" fill="url(#sbg)"/>
+        <path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/>
+        <circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/>
+        <circle cx="9" cy="23" r="1.3" fill="rgba(255,255,255,.55)"/>
+      </svg>
+      SuperBuddy
+    </a>
+    <nav>
+      <ul class="menu" id="menu">
+        <li><a href="index.html" class="active">首页</a></li>
+        <li><a href="products.html">模型</a></li>
+        <li><a href="docs.html">文档</a></li>
+        <li><a href="pricing.html">定价</a></li>
+        <li><a href="about.html">关于我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="help.html">帮助中心</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">免费开始</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ═══ Hero：V5 主角 ═══ -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge-row">
+        <span class="pill"><span class="dot"></span>SuperBuddy-V5 已发布 · 256K 上下文全模态</span>
+        <span class="pill">V6 Early Preview 内测申请中</span>
+      </div>
+      <h1>懂你所见，<em>伴你所想</em></h1>
+      <p class="lead">SuperBuddy-V5 是超伴自研的多模态旗舰大模型：一次调用，同时理解文本、图像、音频与视频。满血版开放 API 调用，轻量版 V5-Mini 免费使用——认真做模型的，也认真让每个人用得上。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="docs.html">免费使用 V5-Mini
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="products.html">了解 V5 全系</a>
+      </div>
+      <p class="hero-note">无需信用卡 · 注册即得 API Key · V5-Mini 免费档不限功能</p>
+
+      <div class="code-card">
+        <div class="code-head">
+          <i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+          <span class="fname">quickstart.sh — 五分钟接入 V5</span>
+        </div>
+        <div class="code-body"><span class="cm"># 用最熟悉的 OpenAI 兼容格式，直调 SuperBuddy-V5</span>
+<span class="c1">curl</span> <span class="c4">"$BASE_URL/api/v1/chat"</span> \
+  -H <span class="c4">"Authorization: Bearer $SUPERBUDDY_API_KEY"</span> \
+  -H <span class="c4">"Content-Type: application/json"</span> \
+  -d <span class="c4">'{
+    "model": "superbuddy-v5-mini",
+    "messages": [{"role": "user", "content": "用一句话介绍你自己"}],
+    "stream": true
+  }'</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 数据条 ═══ -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat"><b>256K</b><span>V5 上下文窗口</span></div>
+        <div class="stat"><b>380万+</b><span>开源模型累计下载</span></div>
+        <div class="stat"><b>24k</b><span>GitHub Star</span></div>
+        <div class="stat"><b>99.95%</b><span>API 可用性 SLA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ V5 模型矩阵（重点区块） ═══ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">SuperBuddy-V5 系列</span>
+        <h2>一个模型，四种用法</h2>
+        <p>同一个 V5 架构，从满血双算力接入到免费小参数版，按你的场景选择接入方式。</p>
+      </div>
+      <div class="grid grid-4">
+        <div class="card model-card">
+          <span class="model-tier tier-flagship">旗舰接入</span>
+          <div class="model-name">V5-Pro</div>
+          <div class="model-sub">满血版 · 昇腾算力</div>
+          <div><span class="model-chip">256K 上下文</span><span class="model-chip">全模态</span><span class="model-chip">FP8 推理</span></div>
+          <p class="model-desc">V5 满血版权重，全栈部署在华为昇腾 950 系列（950DT 训练与 Decode / 950PR Prefill 与推荐），CANN + MindSpore 全栈优化，国产算力满血体验。</p>
+        </div>
+        <div class="card model-card">
+          <span class="model-tier tier-flag">深度思考</span>
+          <div class="model-name">V5-SeepUltra</div>
+          <div class="model-sub">满血版 · Blackwell Ultra 算力池</div>
+          <div><span class="model-chip">与 Pro 同权重</span><span class="model-chip">专属容量</span><span class="model-chip">更低 P99</span></div>
+          <p class="model-desc">同一套 V5 权重，部署于 NVIDIA Blackwell Ultra（GB200 / GB300 NVL72 整机与 HGX B300）专属算力池：更大思考预算、更低首 token 延迟，面向企业与科研机构。</p>
+        </div>
+        <div class="card model-card">
+          <span class="model-tier tier-speed">极速版</span>
+          <div class="model-name">V5-Flash</div>
+          <div class="model-sub">参数与速度优化 · 付费</div>
+          <div><span class="model-chip">蒸馏+量化</span><span class="model-chip">高 QPS</span><span class="model-chip">流式优先</span></div>
+          <p class="model-desc">V5 的参数与速度优化版本：蒸馏与推理内核优化带来低延迟高吞吐，价格更低，适合交互式应用与高并发场景。</p>
+        </div>
+        <div class="card model-card">
+          <span class="model-tier tier-free">免费</span>
+          <div class="model-name">V5-Mini</div>
+          <div class="model-sub">小参数版 · 免费开放</div>
+          <div><span class="model-chip">注册即用</span><span class="model-chip">不限功能</span><span class="model-chip">限速不限量级</span></div>
+          <p class="model-desc">小参数版完全免费：功能不减，只在速率上限上有区别。学习、原型、个人项目，直接从 Mini 开始。</p>
+        </div>
+      </div>
+      <p class="text-center mt-24" style="color:var(--faint);font-size:12.5px">V6 Early Preview 已开放内测申请 · 配套模型：Motion 3 视频生成 · Voice 3 语音 · Sight 2 端侧文档理解（0.8B，开源） · Embed 向量化</p>
+    </div>
+  </section>
+
+  <!-- ═══ 双算力对比 ═══ -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">两种算力路线</span>
+        <h2>Pro 与 SeepUltra，怎么选</h2>
+        <p>同一套 V5 权重，部署在两条算力路线上——这不是两个模型，而是同一个模型在不同算力底座上的两种交付。</p>
+      </div>
+      <div class="duo">
+        <div class="duo-card">
+          <h3>V5-Pro<span class="tagline">国产算力 · 全栈自主</span></h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>基于昇腾 950 系列：950DT 承担训练与 Decode，950PR 承担 Prefill 与推荐</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>CANN 异构计算架构 + MindSpore 框架全栈优化，FP8 原生推理</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>满血 256K 上下文，数据合规场景优先推荐</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>性价比主力档，绝大多数业务的最优解</li>
+          </ul>
+        </div>
+        <div class="duo-card">
+          <h3>V5-SeepUltra<span class="tagline">Blackwell Ultra · 极致体验</span></h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>GB200 / GB300 NVL72 整机方案与 HGX B300 平台专属算力池</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>更大思考预算：复杂推理任务的推理链更长、更深</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>更低 P99 首 token 延迟，面向企业与科研机构</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>专属容量保障，高并发吞吐不受共享流量波动影响</li>
+          </ul>
+        </div>
+      </div>
+      <p class="duo-same">两条路线运行<b>同一套 V5 权重</b>，输出质量一致，只在外部体验（延迟、思考预算、容量保障）上有差异。</p>
+    </div>
+  </section>
+
+  <!-- ═══ 开源区 ═══ -->
+  <section class="section">
+    <div class="container">
+      <div class="oss-band">
+        <div>
+          <h3>开源，是我们的一部分</h3>
+          <p>上一代旗舰以 V4-Open 系列开放权重：141B MoE 可商用（Apache 2.0），9B 版本一张消费级显卡就能跑；0.8B 的 Sight 2 端侧文档理解模型，一张旧显卡就是每个人的起点。</p>
+          <a class="btn btn-white btn-lg mt-24" href="products.html#open">查看开源模型</a>
+        </div>
+        <div class="oss-nums">
+          <div class="oss-num"><b>380万+</b><span>累计下载</span></div>
+          <div class="oss-num"><b>24k</b><span>GitHub Star</span></div>
+          <div class="oss-num"><b>200+</b><span>社区派生模型</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 三步接入 ═══ -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">开发者体验</span>
+        <h2>三步，开始调用 V5</h2>
+        <p>OpenAI 兼容接口格式，主流 SDK 改一个 base_url 即可迁移。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>注册并获取 API Key</h3>
+          <p>控制台注册即得密钥，V5-Mini 免费档自动生效，无需绑定支付方式。</p>
+        </div>
+        <div class="step">
+          <h3>改一个 base_url</h3>
+          <p>接口兼容 OpenAI Chat Completions 格式，现有代码只需替换接入地址与模型名。</p>
+        </div>
+        <div class="step">
+          <h3>按需升级接入档位</h3>
+          <p>从 Mini 起步，需要更长上下文与更深推理时，一行配置切换到 Pro 或 SeepUltra。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 客户证言 ═══ -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">开发者怎么说</span>
+        <h2>把 V5 用进真实业务之后</h2>
+        <p>以下案例经客户授权披露。</p>
+      </div>
+      <div class="quotes">
+        <div class="quote">
+          <div class="quote-metric">文档问答准确率 91% · 成本降 60%</div>
+          <div class="quote-text">票据与合同mixed场景原来要三个模型拼接。切到 V5-Pro 之后一个模型打通图文理解，<b>FP8 推理把单次调用成本压下来了</b>，晚高峰延迟也没有抖。</div>
+          <div class="quote-by">
+            <div class="quote-avatar">沈</div>
+            <div>
+              <div class="quote-name">沈嘉禾</div>
+              <div class="quote-role">某财务 SaaS · 算法负责人</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote">
+          <div class="quote-metric">P99 首 token 380ms</div>
+          <div class="quote-text">客服机器人高峰期 QPS 很高，V5-Flash 的<b>流式首字延迟稳定在可感知阈值以下</b>，用户完全感觉不到是在和大模型对话。</div>
+          <div class="quote-by">
+            <div class="quote-avatar">覃</div>
+            <div>
+              <div class="quote-name">覃昱</div>
+              <div class="quote-role">某出行平台 · AI 平台工程师</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote">
+          <div class="quote-metric">个人项目 · 月账单 ¥0</div>
+          <div class="quote-text">毕业设计做的多模态相册应用，<b>V5-Mini 免费档从头用到答辩</b>，一次没付过钱。准备上线了再升 Flash。</div>
+          <div class="quote-by">
+            <div class="quote-avatar">阮</div>
+            <div>
+              <div class="quote-name">阮小满</div>
+              <div class="quote-role">独立开发者 · 在校学生</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="cta-band">
+        <h2>五分钟，完成第一次 V5 调用</h2>
+        <p>V5-Mini 免费开放，无需信用卡。认真做模型的，也认真让每个人用得上。</p>
+        <div class="hero-cta">
+          <a class="btn btn-white btn-lg" href="docs.html">免费开始</a>
+          <a class="btn btn-outline-white btn-lg" href="about.html">了解超伴</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ═══ 页脚 ═══ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="url(#sbg)"/><path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/><circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/></svg>
+          SuperBuddy
+        </a>
+        <p>多模态大模型公司。一个伙伴，多种智能；懂你所见，伴你所想。</p>
+        <span class="foot-status"><span class="dot"></span>所有系统正常运行</span>
+      </div>
+      <div class="foot-col">
+        <h4>模型</h4>
+        <a href="products.html#v5">SuperBuddy-V5</a>
+        <a href="products.html#flash">V5-Flash</a>
+        <a href="products.html#mini">V5-Mini（免费）</a>
+        <a href="products.html#open">开源模型</a>
+      </div>
+      <div class="foot-col">
+        <h4>资源</h4>
+        <a href="docs.html">开发文档</a>
+        <a href="docs.html#api">API 参考</a>
+        <a href="help.html">帮助中心</a>
+        <a href="status.html">服务状态</a>
+      </div>
+      <div class="foot-col">
+        <h4>公司</h4>
+        <a href="about.html">关于我们</a>
+        <a href="about.html#team">团队</a>
+        <a href="about.html#join">加入我们</a>
+      </div>
+      <div class="foot-col">
+        <h4>法律</h4>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 超伴智能科技（武汉）有限公司</span>
+      <span>鄂ICP备2026145520号-1</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+<script>
+(function(){
+  var t=document.getElementById('menuToggle'),m=document.getElementById('menu');
+  if(!t||!m)return;
+  t.addEventListener('click',function(){m.classList.toggle('open');t.classList.toggle('open');});
+})();
+(function(){
+  var origin=location.origin||(location.protocol+"//"+location.host);
+  var blocks=document.querySelectorAll(".codeblock,.code-body");
+  for(var i=0;i<blocks.length;i++){
+    var w=document.createTreeWalker(blocks[i],NodeFilter.SHOW_TEXT,null,false),n;
+    while((n=w.nextNode())){
+      if(n.nodeValue.indexOf("$BASE_URL")!==-1)n.nodeValue=n.nodeValue.split("$BASE_URL").join(origin);
+    }
+    var note=blocks[i].querySelector("[data-baseurl-note]");
+    if(note)note.textContent="# 以下地址即当前站点域名，接口全部走相对路径";
+  }
+})();
+</script>
+</body>
+</html>

@@ -3,29 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="观澜数据开发文档：快速开始、SDK 接入、查询语言、API 参考与最佳实践。">
-<title>文档 - 观澜数据</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7a6f'/%3E%3Cpath d='M7 19c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="SuperBuddy 开发文档：五分钟接入 SuperBuddy-V5，OpenAI 兼容接口，覆盖对话、实时多模态、视频生成、语音、遥测与推送回调。">
+<title>开发文档 - SuperBuddy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M16 8l1.7 4.3L22 14l-4.3 1.7L16 20l-1.7-4.3L10 14l4.3-1.7z' fill='white'/%3E%3Ccircle cx='22.5' cy='9.5' r='1.6' fill='rgba(255,255,255,.75)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="page">
 
+<!-- ═══ 顶部导航 ═══ -->
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="index.html">
       <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
-        <defs><linearGradient id="glg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>
-        <rect width="32" height="32" rx="8" fill="url(#glg)"/>
-        <path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <path d="M7 13.5c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3" stroke="rgba(255,255,255,.55)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+        <rect width="32" height="32" rx="8" fill="url(#sbg)"/>
+        <path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/>
+        <circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/>
+        <circle cx="9" cy="23" r="1.3" fill="rgba(255,255,255,.55)"/>
       </svg>
-      观澜数据
+      SuperBuddy
     </a>
     <nav>
       <ul class="menu" id="menu">
         <li><a href="index.html">首页</a></li>
-        <li><a href="products.html">产品</a></li>
+        <li><a href="products.html">模型</a></li>
         <li><a href="docs.html" class="active">文档</a></li>
         <li><a href="pricing.html">定价</a></li>
         <li><a href="about.html">关于我们</a></li>
@@ -41,183 +43,160 @@
   </div>
 </header>
 
-<main class="section" style="padding-top:48px">
-  <div class="container">
-    <div class="doc-layout">
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1>开发文档</h1>
+      <p class="lead">OpenAI 兼容接口，五分钟完成第一次 V5 调用。从免费 V5-Mini 到企业专属算力，同一套协议贯穿始终。</p>
+    </div>
+  </section>
 
-      <!-- ═══ 侧边栏 ═══ -->
-      <aside class="doc-side">
-        <h4>入门</h4>
-        <a href="#quickstart" class="on">快速开始</a>
-        <a href="#prep">接入前准备</a>
-        <a href="#install">安装 SDK</a>
-        <a href="#concepts">核心概念</a>
-        <h4>数据接入</h4>
-        <a href="#metrics">上报指标</a>
-        <a href="#logs">上报日志</a>
-        <a href="#tracing">链路追踪</a>
-        <h4>查询</h4>
-        <a href="#query">查询语言</a>
-        <a href="#api">API 参考</a>
-        <h4>限制与参考</h4>
-        <a href="#limits">配额与限流</a>
-        <a href="#sdks">SDK 语言支持</a>
-        <h4>其他</h4>
-        <a href="help.html">常见问题</a>
-        <a href="status.html">服务状态</a>
+  <section class="section" style="padding-top:40px">
+    <div class="container doc-grid">
+      <!-- ── 侧栏 ── -->
+      <aside class="doc-nav">
+        <h4>快速开始</h4>
+        <a href="#quickstart">五分钟接入</a>
+        <a href="#auth">鉴权</a>
+        <a href="#models">模型列表</a>
+        <h4>API 参考</h4>
+        <a href="#api">对话 Chat</a>
+        <a href="#realtime">实时多模态（Beta）</a>
+        <a href="#videos">视频生成</a>
+        <a href="#voice">语音生成</a>
+        <a href="#telemetry">用量遥测</a>
+        <a href="#push">推送回调</a>
+        <h4>参考</h4>
+        <a href="#errors">错误码</a>
+        <a href="#limits">速率限制</a>
       </aside>
 
-      <!-- ═══ 正文 ═══ -->
-      <article class="doc-body">
-        <h1>快速开始</h1>
-        <p class="lead">三行代码，把第一个指标送上观澜数据。本文使用 Node.js SDK，其他语言请参考对应 SDK 章节。</p>
+      <!-- ── 正文 ── -->
+      <div class="doc-body">
+        <h2 id="quickstart">五分钟接入</h2>
+        <p>SuperBuddy API 兼容 OpenAI Chat Completions 格式。如果你已有使用 OpenAI SDK 的代码，只需替换 base_url 与模型名。以下示例从免费的 superbuddy-v5-mini 开始：</p>
+        <div class="codeblock"><span class="cm" data-baseurl-note># BASE_URL = 你的站点地址，示例会自动显示为当前域名</span>
+<span class="c1">curl</span> <span class="c4">"$BASE_URL/api/v1/chat"</span> \
+  -H <span class="c4">"Authorization: Bearer $SUPERBUDDY_API_KEY"</span> \
+  -H <span class="c4">"Content-Type: application/json"</span> \
+  -d <span class="c4">'{
+    "model": "superbuddy-v5-mini",
+    "messages": [{"role": "user", "content": "用一句话介绍你自己"}],
+    "stream": true
+  }'</span></div>
+        <p>流式响应为标准 SSE 事件流；将 <code style="font-family:var(--mono);font-size:12.5px;color:var(--brand)">stream</code> 置为 <code style="font-family:var(--mono);font-size:12.5px;color:var(--brand)">false</code> 可获取完整 JSON。</p>
 
-        <h2 id="prep">1. 接入前准备</h2>
-        <p>开始之前，确认这三件事已经就绪：</p>
-        <ul>
-          <li><b>一个观澜项目</b>：提交邮箱后由人工开通（工作日平均 10 分钟），开通邮件内含控制台访问地址。</li>
-          <li><b>一个 API Key</b>：在控制台「设置 - 密钥管理」创建，可随时轮换。请通过环境变量注入，不要写入代码仓库。</li>
-          <li><b>出网连通</b>：需要能访问下表中的接入地址，防火墙无需开放入站端口。</li>
-        </ul>
-        <table class="spec-table mt-24">
-          <tr><th>地址</th><th>用途</th><th>协议</th></tr>
-          <tr><td>ingest.guanlan-data.com:443</td><td>指标、日志与链路数据上报</td><td>HTTPS / gRPC / OTLP</td></tr>
-          <tr><td>api.guanlan-data.com:443</td><td>查询与管理 API</td><td>HTTPS</td></tr>
-          <tr><td>console.guanlan-data.com</td><td>控制台</td><td>HTTPS</td></tr>
-        </table>
-        <div class="doc-note">建议先接入一个非核心服务的 5 - 10 个指标，确认链路通畅、标签口径正确后再全量接入。接入过程中遇到问题，可参考<a href="help.html">帮助中心</a>的排查清单。</div>
+        <h3 id="auth">鉴权</h3>
+        <p>所有请求通过 HTTP 头 <code style="font-family:var(--mono);font-size:12.5px;color:var(--brand)">Authorization: Bearer sb-...</code> 鉴权。API Key 在控制台创建，支持为每个 Key 单独设置速率上限与可用模型范围。Key 泄露请立即在控制台吊销重置。</p>
 
-        <h2 id="install">2. 安装 SDK</h2>
-        <p>推荐使用包管理器安装官方 SDK：</p>
-        <div class="code-block"><pre><span class="cmt"># npm</span>
-<span class="cmd">npm</span> install @guanlan/sdk
+        <h3 id="models">模型列表</h3>
+        <p>公开模型目录无需鉴权，可随时查询可用模型与能力参数：</p>
+        <div class="codeblock"><span class="c1">curl</span> <span class="c4">"$BASE_URL/api/v1"</span>
+<span class="cm"># 返回 object:"list" 结构，含全部模型 id、上下文长度、模态与开源标记</span>
+<span class="c1">curl</span> <span class="c4">"$BASE_URL/api/v1/status"</span>
+<span class="cm"># 平台运行状态：可用性、区域、今日请求量</span></div>
 
-<span class="cmt"># pnpm</span>
-<span class="cmd">pnpm</span> add @guanlan/sdk</pre></div>
+        <h2 id="api">对话 Chat</h2>
+        <p>端点 <code style="font-family:var(--mono);font-size:12.5px;color:var(--brand)">/api/v1/chat</code>：V5 全系对话接口，支持多轮消息、图像 / 音频 / 视频输入（V5-Pro 与 SeepUltra 为四模态，Flash 三模态，Mini 双模态），支持流式与思考预算控制。</p>
+        <div class="codeblock">{
+  <span class="c2">"model"</span>: <span class="c4">"superbuddy-v5-pro"</span>,
+  <span class="c2">"messages"</span>: [...],
+  <span class="c2">"stream"</span>: true,
+  <span class="c2">"thinking"</span>: { <span class="c2">"budget"</span>: <span class="c4">"deep"</span> }   <span class="cm">// SeepUltra 可扩展更深推理链</span>
+}</div>
 
-        <h2 id="quickstart">3. 初始化客户端</h2>
-        <p>在控制台创建项目并复制 API Key，然后在应用入口初始化：</p>
-        <div class="code-block"><pre><span class="kw" style="color:#7dd3c8">import</span> { Guanlan } <span class="kw" style="color:#7dd3c8">from</span> <span class="str">'@guanlan/sdk'</span>;
+        <h2 id="realtime">实时多模态（Beta）</h2>
+        <p>端点 <code style="font-family:var(--mono);font-size:12.5px;color:var(--brand)">/v2beta</code>：Realtime 通道，提供低延迟的实时语音对话与多模态流式交互，基于 WebSocket 长连接。当前处于内测阶段，需在控制台申请开通。</p>
 
-<span class="kw" style="color:#7dd3c8">const</span> gl = <span class="kw" style="color:#7dd3c8">new</span> Guanlan({
-  apiKey: process.env.GUANLAN_API_KEY,
-  service: <span class="str">'order-api'</span>,        <span class="cmt">// 服务名，作为默认标签</span>
-  environment: <span class="str">'production'</span>,
-});</pre></div>
-        <div class="doc-note">API Key 请通过环境变量注入，不要硬编码在代码仓库中。控制台支持一键轮换 Key。</div>
+        <h2 id="videos">视频生成</h2>
+        <p>Motion 3 为异步任务制：提交任务返回 task_id，完成后经推送网关回调或轮询获取结果。</p>
+        <div class="codeblock"><span class="c1">curl</span> <span class="c4">"$BASE_URL/api/v1/videos"</span> \
+  -H <span class="c4">"Authorization: Bearer $SUPERBUDDY_API_KEY"</span> \
+  -d <span class="c4">'{
+    "model": "superbuddy-motion-3",
+    "prompt": "黄昏的长江大桥，航拍视角，电影感",
+    "resolution": "1080p",
+    "duration": 10,
+    "first_frame_image": null,
+    "callback_url": "https://<你的应用地址>/hooks/motion"
+  }'</span></div>
 
-        <h2 id="metrics">4. 上报第一个指标</h2>
-        <div class="code-block"><pre>gl.metric(<span class="str">'order.created'</span>, 1, {
-  channel: <span class="str">'app'</span>,
-  region: <span class="str">'cn-shanghai'</span>,
-});
+        <h2 id="voice">语音生成</h2>
+        <p>Voice 3 提供语音合成（TTS）与声音克隆。克隆需在请求中携带授权声明字段。12 种语言，输出 wav / mp3 / opus。</p>
 
-<span class="cmt">// 计数器、直方图、仪表盘均支持</span>
-gl.metric(<span class="str">'checkout.duration'</span>, 342, { unit: <span class="str">'ms'</span> });</pre></div>
-        <p>上报是异步批量的，SDK 默认每 5 秒或累计 500 条刷新一次，不会阻塞业务线程。</p>
+        <h2 id="telemetry">用量遥测</h2>
+        <p>端点 <code style="font-family:var(--mono);font-size:12.5px;color:var(--brand)">/telemetry/ingest</code>：企业客户可将应用侧自定义事件批量上报，与平台账单数据在控制台对齐，用于内部成本分摊与用量审计。批量 JSON Lines 格式，单批最大 2MB。</p>
 
-        <h2 id="logs">5. 上报日志</h2>
-        <p>日志与指标走同一条采集管道，已有 OpenTelemetry Collector 的环境可以直接转发：</p>
-        <div class="code-block"><pre>gl.log(<span class="str">'order.failed'</span>, {
-  level: <span class="str">'error'</span>,
-  service: <span class="str">'order-api'</span>,
-  traceId: ctx.traceId,   <span class="cmt">// 关联后可从日志直达调用链</span>
-  detail: { orderId, reason: <span class="str">'payment_timeout'</span> },
-});</pre></div>
-        <p>单条日志上限 256 KB，超出部分会被截断并计入上报失败计数。结构化字段自动建立索引，正文内容走全文检索。</p>
+        <h2 id="push">推送回调</h2>
+        <p>端点 <code style="font-family:var(--mono);font-size:12.5px;color:var(--brand)">/push/gateway</code>：异步任务（视频生成、批量推理）完成后的官方回调出口。回调带 HMAC 签名头，请用控制台展示的签名密钥验签后再处理业务。</p>
 
-        <h2 id="tracing">6. 链路追踪</h2>
-        <div class="code-block"><pre><span class="cmt">// 入口创建 span，SDK 自动传播 W3C traceparent</span>
-await gl.trace(<span class="str">'checkout'</span>, async (span) =&gt; {
-  span.setAttribute(<span class="str">'cart.items'</span>, cart.length);
-  const order = await span.child(<span class="str">'order.create'</span>, createOrder);
-  await span.child(<span class="str">'payment.charge'</span>, () =&gt; charge(order));
-});</pre></div>
-        <div class="doc-note">自动埋点覆盖常见 HTTP、gRPC 与数据库客户端，无需改动业务调用结构；若已有 OpenTelemetry SDK，链路数据会在观澜侧与现有 trace 合并。</div>
+        <h2 id="errors">错误码</h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>HTTP</th><th>code</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td>401</td><td>missing_api_key</td><td>未携带 API 密钥，请通过 Authorization: Bearer 请求头传入</td></tr>
+              <tr><td>401</td><td>invalid_api_key</td><td>密钥无效或已吊销</td></tr>
+              <tr><td>400</td><td>context_overflow</td><td>输入超过当前模型上下文窗口</td></tr>
+              <tr><td>400</td><td>invalid_request</td><td>请求参数不合法，message 会指出具体字段</td></tr>
+              <tr><td>404</td><td>model_not_found</td><td>模型 id 不存在或当前 Key 无权访问</td></tr>
+              <tr><td>429</td><td>rate_limit_exceeded</td><td>触发速率上限，响应头含 Retry-After</td></tr>
+              <tr><td>500</td><td>server_error</td><td>服务端瞬时错误，建议指数退避重试</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>所有错误返回统一结构：<code style="font-family:var(--mono);font-size:12.5px;color:var(--brand)">{"error":{"code":"...","message":"...","type":"..."}}</code></p>
 
-        <h2 id="query">7. 查询语言</h2>
-        <p>查询语言兼容 PromQL，你可以直接用熟悉的语法：</p>
-        <div class="code-block"><pre><span class="cmt"># 最近 1 小时各渠道的下单量</span>
-sum by (channel) (
-  increase(order_created_total{service=<span class="str">"order-api"</span>}[1h])
-)</pre></div>
-
-        <h2 id="api">8. API 参考</h2>
-        <p>所有控制台能力均开放 REST API。基地址为 <code>https://api.guanlan-data.com/v2</code>，认证使用 <code>Authorization: Bearer &lt;API_KEY&gt;</code>。</p>
-        <div class="code-block"><pre><span class="cmt"># 查询指标</span>
-<span class="cmd">curl</span> https://api.guanlan-data.com/v2/metrics/query \
-  -H <span class="str">"Authorization: Bearer $GUANLAN_API_KEY"</span> \
-  -d <span class="str">'query=sum(rate(order_created_total[5m]))'</span></pre></div>
-
-        <table class="spec-table mt-24">
-          <tr><th>端点</th><th>方法</th><th>说明</th></tr>
-          <tr><td>/v2/metrics/query</td><td>POST</td><td>PromQL 即时查询</td></tr>
-          <tr><td>/v2/metrics/ingest</td><td>POST</td><td>批量上报指标</td></tr>
-          <tr><td>/v2/logs/search</td><td>POST</td><td>日志全文检索</td></tr>
-          <tr><td>/v2/alerts/rules</td><td>GET / POST</td><td>告警规则管理</td></tr>
-        </table>
-
-        <h2 id="limits">9. 配额与限流</h2>
-        <p>以下为默认限制，企业版可按需调整：</p>
-        <table class="spec-table mt-24">
-          <tr><th>项目</th><th>免费版</th><th>专业版</th><th>企业版</th></tr>
-          <tr><td>写入限流</td><td>20 QPS</td><td>500 QPS</td><td>按需调整</td></tr>
-          <tr><td>查询限流</td><td>50 QPS</td><td>1,000 QPS</td><td>按需调整</td></tr>
-          <tr><td>单次批量</td><td colspan="3">指标与日志单次最多 1,000 条；单条日志上限 256 KB</td></tr>
-          <tr><td>标签基数</td><td colspan="3">单个指标建议不超过 100 个标签值，超出后会计入基数告警</td></tr>
-          <tr><td>最小采样间隔</td><td colspan="3">10 秒，低于该间隔的采集请求会被拒绝</td></tr>
-          <tr><td>超出配额</td><td colspan="3">按 ¥0.35/GB 继续计费，不会停止服务</td></tr>
-        </table>
-        <p>用量在控制台「用量」页实时更新（每小时同步一次），达到 80% 额度时邮件提醒，并可设置月度预算上限。</p>
-
-        <h2 id="sdks">10. SDK 语言支持</h2>
-        <table class="spec-table mt-24">
-          <tr><th>语言</th><th>安装包</th><th>最低版本</th><th>支持能力</th></tr>
-          <tr><td>Java</td><td><code>com.guanlan:sdk</code></td><td>2.0</td><td>指标 / 日志 / 链路</td></tr>
-          <tr><td>Go</td><td><code>github.com/guanlan/sdk-go</code></td><td>v2.0.0</td><td>指标 / 日志 / 链路</td></tr>
-          <tr><td>Python</td><td><code>guanlan-sdk</code></td><td>2.0</td><td>指标 / 日志 / 链路</td></tr>
-          <tr><td>Node.js</td><td><code>@guanlan/sdk</code></td><td>2.0</td><td>指标 / 日志</td></tr>
-          <tr><td>Rust</td><td><code>guanlan-sdk</code></td><td>2.0</td><td>指标</td></tr>
-          <tr><td>任意语言</td><td>OpenTelemetry Collector / OTLP HTTP</td><td>—</td><td>指标 / 日志 / 链路</td></tr>
-        </table>
-        <div class="doc-note">没有合适的语言时，直接用 OTLP HTTP 推送即可，无需等待官方 SDK。接入端点见<a href="#prep">接入前准备</a>。</div>
-
-        <h2 id="concepts">11. 核心概念</h2>
-        <ul>
-          <li><b>项目（Project）</b>：资源与权限的顶层边界，通常对应一个团队或一个业务线。</li>
-          <li><b>服务（Service）</b>：数据归属的最小单元，建议与部署单元一一对应。</li>
-          <li><b>仪表盘（Dashboard）</b>：图表的集合，支持变量模板与下钻联动。</li>
-          <li><b>事件（Event）</b>：一次告警的完整生命周期，包含聚合后的相关信号。</li>
-        </ul>
-
-        <h2 id="next">12. 下一步</h2>
-        <ul>
-          <li>接入 <a href="products.html#radar">观澜雷达</a>，为关键指标配置第一条告警；</li>
-          <li>已有 Prometheus / Grafana？从<a href="products.html#migrate">迁移指南</a>开始，多数团队两周内完成；</li>
-          <li>遇到问题？<a href="help.html">帮助中心</a>或提交工单，工作日 2 小时内响应。</li>
-        </ul>
-      </article>
+        <h2 id="limits">速率限制</h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>档位</th><th>RPM</th><th>TPM</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td><b>V5-Mini（免费）</b></td><td>15</td><td>100 万</td><td>实名认证后提升至 60 RPM / 400 万 TPM</td></tr>
+              <tr><td><b>V5-Flash</b></td><td>500</td><td>800 万</td><td>可申请更高配额</td></tr>
+              <tr><td><b>V5-Pro</b></td><td>300</td><td>500 万</td><td>企业客户单独核定</td></tr>
+              <tr><td><b>V5-SeepUltra</b></td><td>专属容量</td><td>专属容量</td><td><a class="ilink" href="help.html#contact">联系销售</a>核定专属吞吐</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="section section-soft" style="padding-top:48px">
+    <div class="container">
+      <div class="cta-band">
+        <h2>还有疑问？</h2>
+        <p>帮助中心有更多常见问题的答案，或直接写信给我们。</p>
+        <div class="hero-cta">
+          <a class="btn btn-white btn-lg" href="help.html">帮助中心</a>
+          <a class="btn btn-outline-white btn-lg" href="help.html#contact">联系我们</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
+<!-- ═══ 页脚 ═══ -->
 <footer class="site-footer">
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html">
-          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="url(#glg)"/><path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-          观澜数据
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sbgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sbgf)"/><path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/><circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/></svg>
+          SuperBuddy
         </a>
-        <p>实时数据采集与可观测性平台，服务 4,000+ 工程团队。</p>
+        <p>多模态大模型公司。一个伙伴，多种智能；懂你所见，伴你所想。</p>
         <span class="foot-status"><span class="dot"></span>所有系统正常运行</span>
       </div>
       <div class="foot-col">
-        <h4>产品</h4>
-        <a href="products.html#ingest">观澜采集</a>
-        <a href="products.html#insight">观澜洞察</a>
-        <a href="products.html#radar">观澜雷达</a>
-        <a href="pricing.html">定价</a>
+        <h4>模型</h4>
+        <a href="products.html#v5">SuperBuddy-V5</a>
+        <a href="products.html#flash">V5-Flash</a>
+        <a href="products.html#mini">V5-Mini（免费）</a>
+        <a href="products.html#suite">配套模型家族</a>
+        <a href="products.html#open">开源模型</a>
       </div>
       <div class="foot-col">
         <h4>资源</h4>
@@ -229,8 +208,9 @@ sum by (channel) (
       <div class="foot-col">
         <h4>公司</h4>
         <a href="about.html">关于我们</a>
-        <a href="about.html#milestones">发展历程</a>
-        <a href="about.html#contact">联系我们</a>
+        <a href="about.html#team">团队</a>
+        <a href="about.html#join">加入我们</a>
+        <a href="help.html#contact">联系我们</a>
       </div>
       <div class="foot-col">
         <h4>法律</h4>
@@ -238,9 +218,26 @@ sum by (channel) (
         <a href="terms.html">服务条款</a>
       </div>
     </div>
+    <div class="foot-contact">
+      <div class="foot-links">
+        <a href="https://t.me/tgds100" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram 频道</a>
+        <a href="https://t.me/tgds_chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram 社群</a>
+        <a href="https://github.com/tgds100/SuperEdge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.9.5 2.9.7a2 2 0 011.6 2z"/></svg>027-8755 0120</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>support@superbuddy-ai.com</span>
+      </div>
+      <div class="foot-social">
+        <a href="/" title="X" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.8l-5.3-6.9L5.1 22H2l8.1-9.3L1.5 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.1 3.9H5.1L17.7 20z"/></svg></a>
+        <a href="/" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 01-1-2.8h-3v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.8a5.6 5.6 0 00-.8-.1 5.6 5.6 0 105.6 5.6V9.9a7.3 7.3 0 004.3 1.4V8.3a4.3 4.3 0 01-3.3-2.5z"/></svg></a>
+        <a href="/" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg></a>
+        <a href="/" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+        <a href="/" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15.1V8.5l6.1 3.3-6.1 3.3z"/></svg></a>
+        <a href="/" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
     <div class="foot-bottom">
-      <span>&copy; 2026 观澜数据（上海）科技有限公司</span>
-      <span>沪ICP备2026104377号-1</span>
+      <span>&copy; 2026 超伴智能科技（武汉）有限公司</span>
+      <span>鄂ICP备2026145520号-1</span>
     </div>
   </div>
 </footer>
@@ -251,6 +248,18 @@ sum by (channel) (
   var t=document.getElementById('menuToggle'),m=document.getElementById('menu');
   if(!t||!m)return;
   t.addEventListener('click',function(){m.classList.toggle('open');t.classList.toggle('open');});
+})();
+(function(){
+  var origin=location.origin||(location.protocol+"//"+location.host);
+  var blocks=document.querySelectorAll(".codeblock,.code-body");
+  for(var i=0;i<blocks.length;i++){
+    var w=document.createTreeWalker(blocks[i],NodeFilter.SHOW_TEXT,null,false),n;
+    while((n=w.nextNode())){
+      if(n.nodeValue.indexOf("$BASE_URL")!==-1)n.nodeValue=n.nodeValue.split("$BASE_URL").join(origin);
+    }
+    var note=blocks[i].querySelector("[data-baseurl-note]");
+    if(note)note.textContent="# 以下地址即当前站点域名，接口全部走相对路径";
+  }
 })();
 </script>
 </body>

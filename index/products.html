@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SuperBuddy 模型矩阵：旗舰 SuperBuddy-V5（Pro / SeepUltra / Flash / Mini）、Motion 3 视频生成、Voice 3 语音、Sight 2 端侧文档理解、Embed 向量化，以及 V4-Open 开源系列。">
+<title>模型矩阵 - SuperBuddy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M16 8l1.7 4.3L22 14l-4.3 1.7L16 20l-1.7-4.3L10 14l4.3-1.7z' fill='white'/%3E%3Ccircle cx='22.5' cy='9.5' r='1.6' fill='rgba(255,255,255,.75)'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="page">
+
+<!-- ═══ 顶部导航 ═══ -->
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+        <rect width="32" height="32" rx="8" fill="url(#sbg)"/>
+        <path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/>
+        <circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/>
+        <circle cx="9" cy="23" r="1.3" fill="rgba(255,255,255,.55)"/>
+      </svg>
+      SuperBuddy
+    </a>
+    <nav>
+      <ul class="menu" id="menu">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="products.html" class="active">模型</a></li>
+        <li><a href="docs.html">文档</a></li>
+        <li><a href="pricing.html">定价</a></li>
+        <li><a href="about.html">关于我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="help.html">帮助中心</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">免费开始</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="打开菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ═══ 内页 Hero ═══ -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>模型矩阵</h1>
+      <p class="lead">一个 V5 架构贯穿全家族：从满血双算力接入到免费小参数版，从视频语音生成到端侧文档理解，再加两代开源模型。全部通过同一套 API 与鉴权接入。</p>
+    </div>
+  </section>
+
+  <!-- ═══ V5 全系总表 ═══ -->
+  <section class="section" id="v5">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">SuperBuddy-V5 系列</span>
+        <h2>一个模型，四种接入方式</h2>
+        <p>V5 是万亿参数 MoE 多模态旗舰（总参数约 1.2T、激活 48B），256K 上下文，文本、图像、音频、视频四模态输入，2026 年夏发布。</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>型号</th><th>定位</th><th>上下文</th><th>模态</th><th>算力底座</th><th>计费</th></tr></thead>
+          <tbody>
+            <tr><td><b>V5-Pro</b></td><td>满血版 · 主力档</td><td>256K</td><td>文本 / 图像 / 音频 / 视频</td><td>华为昇腾 950 系列（950DT + 950PR）</td><td>按 token 付费</td></tr>
+            <tr><td><b>V5-SeepUltra</b></td><td>满血版 · 专属算力</td><td>256K</td><td>文本 / 图像 / 音频 / 视频</td><td>NVIDIA Blackwell Ultra（GB200 / GB300 NVL72、HGX B300）</td><td>按 token 付费 · 专属容量</td></tr>
+            <tr><td><b>V5-Flash</b></td><td>参数与速度优化版</td><td>128K</td><td>文本 / 图像 / 音频</td><td>蒸馏 + 量化 + 推理内核优化</td><td>按 token 付费（低价）</td></tr>
+            <tr class="hl"><td><b>V5-Mini</b></td><td>小参数版</td><td>64K</td><td>文本 / 图像</td><td>轻量部署</td><td><b>免费</b>（限速不限功能）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="duo-same">V6 Early Preview 已开放内测申请：<b>更大原生模态对齐粒度与 Agent 原生工具链</b>，预计 2027 上半年正式发布。</p>
+    </div>
+  </section>
+
+  <!-- ═══ Pro vs SeepUltra 选型 ═══ -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">选型指南</span>
+        <h2>Pro 与 SeepUltra：同一个模型，两种算力交付</h2>
+        <p>两档运行同一套 V5 满血版权重，输出质量一致；差异只在外部体验。</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>维度</th><th>V5-Pro</th><th>V5-SeepUltra</th></tr></thead>
+          <tbody>
+            <tr><td><b>算力平台</b></td><td>昇腾 950 系列：950DT（训练与 Decode，144GB 存储 / 2TB/s 互联带宽规划）+ 950PR（Prefill 与推荐，FP8 约 1 PFLOPS）</td><td>Blackwell Ultra：GB200 / GB300 NVL72 整机方案与 HGX B300 专属算力池</td></tr>
+            <tr><td><b>软件栈</b></td><td>CANN 异构计算架构 + MindSpore 框架，FP8 原生推理</td><td>Tensor Core Ultra，思考预算动态扩展</td></tr>
+            <tr><td><b>思考预算</b></td><td>标准推理链</td><td>更长推理链，复杂任务可扩展深度思考</td></tr>
+            <tr><td><b>延迟</b></td><td>低延迟</td><td>P99 首 token 延迟更低，专属容量不受共享流量波动影响</td></tr>
+            <tr><td><b>适用</b></td><td>绝大多数业务的最优解，数据合规场景优先推荐</td><td>企业级专属部署、科研机构、高并发重推理场景</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Flash / Mini 详解 ═══ -->
+  <section class="section" id="flash">
+    <div class="container">
+      <div class="grid grid-2" id="mini">
+        <div class="card model-card">
+          <span class="model-tier tier-speed">极速版</span>
+          <div class="model-name">V5-Flash</div>
+          <div class="model-sub">参数与速度优化 · 付费</div>
+          <p class="model-desc">以 V5 为基座做蒸馏与量化，配合推理内核优化（算子融合、KV Cache 压缩、流式优先调度），换来低延迟与高吞吐。</p>
+          <ul>
+            <li>128K 上下文，文本 / 图像 / 音频三模态</li>
+            <li>面向交互式应用、客服机器人、高 QPS 场景</li>
+            <li>价格约为 V5-Pro 的 1/8，速度优先场景的最优解</li>
+            <li>输出质量对齐 V5-Mini 之上、常规任务接近 V5-Pro 的 90%+（内部评测口径）</li>
+          </ul>
+        </div>
+        <div class="card model-card">
+          <span class="model-tier tier-free">免费</span>
+          <div class="model-name">V5-Mini</div>
+          <div class="model-sub">小参数版 · 免费开放</div>
+          <p class="model-desc">小参数版完全免费：功能不减、接口一致，只在速率上限上有区别。学习、原型、个人项目，直接从 Mini 开始。</p>
+          <ul>
+            <li>64K 上下文，文本 / 图像双模态</li>
+            <li>注册即用，无需绑定支付方式</li>
+            <li>与付费档共享同一套 Chat API 与 SDK</li>
+            <li>速率上限可通过实名认证免费提升</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 配套模型家族 ═══ -->
+  <section class="section section-soft" id="suite">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">配套模型家族</span>
+        <h2>生成与理解，一套 API 全打通</h2>
+        <p>全部配套模型使用同一套 API Key 与计费体系，随 V5 一起升级。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="model-name">Motion 3 · 视频生成</div>
+          <div class="model-sub">文生视频 / 图生视频</div>
+          <p class="model-desc">面向内容生产场景的视频生成模型，异步任务制。</p>
+          <ul>
+            <li>1080p 分辨率，单段最长 10 秒，支持首帧参考图</li>
+            <li>提交任务后可轮询查询，或经推送网关（Push Gateway）接收完成回调</li>
+            <li>支持风格关键词与镜头运动提示词</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="model-name">Voice 3 · 语音生成</div>
+          <div class="model-sub">TTS / 声音克隆 / 实时对话</div>
+          <p class="model-desc">多语种语音合成模型，自然度对齐商用一线水准。</p>
+          <ul>
+            <li>中英日韩等 12 种语言，情感与语速可控</li>
+            <li>10 秒参考音频完成声音克隆（需授权声明）</li>
+            <li>Voice 3 Realtime：基于 /v2beta 通道的实时语音对话，内测中</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="model-name">Sight 2 · 端侧文档理解</div>
+          <div class="model-sub">0.8B 参数 VLM · Apache 2.0 开源</div>
+          <p class="model-desc">轻量视觉语言模型，专攻文档场景，为端侧与离线环境而生。</p>
+          <ul>
+            <li>OCR、表格还原、票据结构化、文档问答四合一</li>
+            <li>0.8B 参数，INT4 量化后 1GB 内存可用，手机与嵌入式可跑</li>
+            <li>支持版面解析坐标输出，便于二次开发</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="model-name">Embed · 向量化</div>
+          <div class="model-sub">文本向量 · 2560 维</div>
+          <p class="model-desc">面向检索与 RAG 场景的文本向量化模型。</p>
+          <ul>
+            <li>2560 维输出，支持可变维度截断（MRL）</li>
+            <li>多语种与跨语种检索，长文本分块友好</li>
+            <li>与 V5 家族共享鉴权，按用量计费，成本低至可全量重建索引</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 开源模型 ═══ -->
+  <section class="section" id="open">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">开源模型</span>
+        <h2>两代开放权重，全部可商用</h2>
+        <p>我们把上一代旗舰完整开源。在 SuperBuddy，开源仓库的贡献记录就是简历——这句话既是对社区说的，也是我们自己的招聘通道。</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card model-card">
+          <span class="model-tier tier-free">Apache 2.0</span>
+          <div class="model-name">V4-Open-141B</div>
+          <div class="model-sub">旗舰开放权重 · MoE</div>
+          <p class="model-desc">上一代旗舰 V4 的完整开放版本：总参数 141B、激活 22B 的混合专家架构，权重、tokenizer 与推理脚本全部开放。</p>
+          <ul>
+            <li>多模态综合评测（VLM-Arena-X）开源模型榜第一梯队</li>
+            <li>128K 上下文，Apache 2.0 可商用，无附加条款</li>
+            <li>配套开放 8 张阶段训练配置与数据处理清单</li>
+            <li>累计下载 380 万+，社区派生模型 200+</li>
+          </ul>
+        </div>
+        <div class="card model-card">
+          <span class="model-tier tier-free">Apache 2.0</span>
+          <div class="model-name">V4-Open-9B</div>
+          <div class="model-sub">轻量开放权重</div>
+          <p class="model-desc">把旗舰塞进一张消费级显卡：9B 稠密架构，24GB 显存即可全量微调，INT4 量化后 8GB 显存可推理。</p>
+          <ul>
+            <li>64K 上下文，文本 / 图像双模态</li>
+            <li>配套开放 LoRA 微调脚本与端侧部署样例</li>
+            <li>高校课程与个人项目的常用起点</li>
+            <li>与 V4-Open-141B 共享 tokenizer 与接口格式</li>
+          </ul>
+        </div>
+      </div>
+      <div class="oss-band mt-40">
+        <div>
+          <h3>社区数据</h3>
+          <p>开源不是发布会上的一个页面，是我们每天在维护的仓库。训练框架、评测基准与端侧工具链同步开放，Issue 平均响应时间 48 小时以内。</p>
+        </div>
+        <div class="oss-nums">
+          <div class="oss-num"><b>380万+</b><span>累计下载</span></div>
+          <div class="oss-num"><b>24k</b><span>GitHub Star</span></div>
+          <div class="oss-num"><b>200+</b><span>社区派生模型</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="cta-band">
+        <h2>从免费的 V5-Mini 开始</h2>
+        <p>一个 API Key 调通全部模型，无需信用卡。</p>
+        <div class="hero-cta">
+          <a class="btn btn-white btn-lg" href="docs.html">阅读文档</a>
+          <a class="btn btn-outline-white btn-lg" href="pricing.html">查看定价</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ═══ 页脚 ═══ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html">
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sbgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sbgf)"/><path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/><circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/></svg>
+          SuperBuddy
+        </a>
+        <p>多模态大模型公司。一个伙伴，多种智能；懂你所见，伴你所想。</p>
+        <span class="foot-status"><span class="dot"></span>所有系统正常运行</span>
+      </div>
+      <div class="foot-col">
+        <h4>模型</h4>
+        <a href="products.html#v5">SuperBuddy-V5</a>
+        <a href="products.html#flash">V5-Flash</a>
+        <a href="products.html#mini">V5-Mini（免费）</a>
+        <a href="products.html#suite">配套模型家族</a>
+        <a href="products.html#open">开源模型</a>
+      </div>
+      <div class="foot-col">
+        <h4>资源</h4>
+        <a href="docs.html">开发文档</a>
+        <a href="docs.html#api">API 参考</a>
+        <a href="help.html">帮助中心</a>
+        <a href="status.html">服务状态</a>
+      </div>
+      <div class="foot-col">
+        <h4>公司</h4>
+        <a href="about.html">关于我们</a>
+        <a href="about.html#team">团队</a>
+        <a href="about.html#join">加入我们</a>
+        <a href="help.html#contact">联系我们</a>
+      </div>
+      <div class="foot-col">
+        <h4>法律</h4>
+        <a href="privacy.html">隐私政策</a>
+        <a href="terms.html">服务条款</a>
+      </div>
+    </div>
+    <div class="foot-contact">
+      <div class="foot-links">
+        <a href="https://t.me/tgds100" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram 频道</a>
+        <a href="https://t.me/tgds_chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram 社群</a>
+        <a href="https://github.com/tgds100/SuperEdge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.9.5 2.9.7a2 2 0 011.6 2z"/></svg>027-8755 0120</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>support@superbuddy-ai.com</span>
+      </div>
+      <div class="foot-social">
+        <a href="/" title="X" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.8l-5.3-6.9L5.1 22H2l8.1-9.3L1.5 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.1 3.9H5.1L17.7 20z"/></svg></a>
+        <a href="/" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 01-1-2.8h-3v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.8a5.6 5.6 0 00-.8-.1 5.6 5.6 0 105.6 5.6V9.9a7.3 7.3 0 004.3 1.4V8.3a4.3 4.3 0 01-3.3-2.5z"/></svg></a>
+        <a href="/" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg></a>
+        <a href="/" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+        <a href="/" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15.1V8.5l6.1 3.3-6.1 3.3z"/></svg></a>
+        <a href="/" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; 2026 超伴智能科技（武汉）有限公司</span>
+      <span>鄂ICP备2026145520号-1</span>
+    </div>
+  </div>
+</footer>
+
+</div>
+<script>
+(function(){
+  var t=document.getElementById('menuToggle'),m=document.getElementById('menu');
+  if(!t||!m)return;
+  t.addEventListener('click',function(){m.classList.toggle('open');t.classList.toggle('open');});
+})();
+</script>
+</body>
+</html>

@@ -3,29 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="观澜数据帮助中心：快速开始、账户与计费、API 与集成、故障排查等常见问题解答。">
-<title>帮助中心 - 观澜数据</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7a6f'/%3E%3Cpath d='M7 19c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="SuperBuddy 帮助中心：常见问题、API Key、计费、数据安全与联系方式。">
+<title>帮助中心 - SuperBuddy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M16 8l1.7 4.3L22 14l-4.3 1.7L16 20l-1.7-4.3L10 14l4.3-1.7z' fill='white'/%3E%3Ccircle cx='22.5' cy='9.5' r='1.6' fill='rgba(255,255,255,.75)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="page">
 
+<!-- ═══ 顶部导航 ═══ -->
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="index.html">
       <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
-        <defs><linearGradient id="glg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>
-        <rect width="32" height="32" rx="8" fill="url(#glg)"/>
-        <path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <path d="M7 13.5c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3" stroke="rgba(255,255,255,.55)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+        <rect width="32" height="32" rx="8" fill="url(#sbg)"/>
+        <path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/>
+        <circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/>
+        <circle cx="9" cy="23" r="1.3" fill="rgba(255,255,255,.55)"/>
       </svg>
-      观澜数据
+      SuperBuddy
     </a>
     <nav>
       <ul class="menu" id="menu">
         <li><a href="index.html">首页</a></li>
-        <li><a href="products.html">产品</a></li>
+        <li><a href="products.html">模型</a></li>
         <li><a href="docs.html">文档</a></li>
         <li><a href="pricing.html">定价</a></li>
         <li><a href="about.html">关于我们</a></li>
@@ -41,154 +43,88 @@
   </div>
 </header>
 
-<main class="section" style="padding-top:48px">
-  <div class="container">
-    <div class="section-head" style="margin-bottom:32px">
-      <span class="eyebrow">Help Center</span>
-      <h2>帮助中心</h2>
-      <p>搜索问题，或浏览下方分类。没有找到答案？提交工单，工作日 2 小时内响应。</p>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1>帮助中心</h1>
+      <p class="lead">最常见的问题都在这里。没找到答案？<a class="ilink" href="#contact">写信给我们</a>，工作日 24 小时内回复。</p>
     </div>
+  </section>
 
-    <div class="help-search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-      <input type="search" id="helpSearch" placeholder="搜索问题，例如：如何接入 Kafka、API Key 轮换…">
-    </div>
+  <section class="section" style="padding-top:32px">
+    <div class="container" style="max-width:760px">
+      <details class="faq"><summary>如何获取 API Key？</summary><div class="faq-body">注册开发者控制台账号后，在「密钥管理」页一键创建。V5-Mini 免费档随注册自动生效，无需绑定支付方式。</div></details>
+      <details class="faq"><summary>V5-Mini 免费档有什么限制？</summary><div class="faq-body">功能与付费档完全一致，只限制速率（默认 15 RPM / 100 万 TPM）。完成实名认证后免费提升至 60 RPM / 400 万 TPM，不收费。</div></details>
+      <details class="faq"><summary>我的代码用的是 OpenAI SDK，能直接迁移吗？</summary><div class="faq-body">能。接口兼容 Chat Completions 格式，把 base_url 换成你的站点地址、接口路径统一为 /api/v1/chat、模型名换成 superbuddy-v5 系列即可。详见开发文档的快速开始。</div></details>
+      <details class="faq"><summary>V5-Pro 和 V5-SeepUltra 怎么选？</summary><div class="faq-body">两者运行同一套 V5 权重，输出质量一致。Pro 部署在昇腾 950 系列上，是绝大多数业务的最优解；SeepUltra 部署在 NVIDIA Blackwell Ultra 专属算力池，提供更大思考预算、更低 P99 延迟与专属容量，适合企业与科研机构。</div></details>
+      <details class="faq"><summary>我的输入数据会被用于训练吗？</summary><div class="faq-body">不会。API 输入与输出默认不用于任何模型训练，这是写进隐私政策的承诺。企业客户还可申请零保留模式。</div></details>
+      <details class="faq"><summary>视频生成是同步的吗？</summary><div class="faq-body">不是。Motion 3 为异步任务制：提交后返回 task_id，可轮询查询，或在请求中提供 callback_url 由推送网关回调通知（带 HMAC 签名）。</div></details>
+      <details class="faq"><summary>触发 429 限流怎么办？</summary><div class="faq-body">响应头会带 Retry-After 字段，按其指示退避重试即可。长期高频需求可提升认证等级或升级到 Flash / Pro 档。</div></details>
+      <details class="faq"><summary>开源模型在哪里下载？</summary><div class="faq-body">V4-Open-141B、V4-Open-9B 与 Sight 2 均在模型主页提供权重下载，Apache 2.0 协议可商用，配套训练配置与微调脚本一并提供。</div></details>
+      <details class="faq"><summary>企业专属算力怎么洽谈？</summary><div class="faq-body">V5-SeepUltra 专属容量与企业年度框架请写信至 support@superbuddy-ai.com，注明公司名称、预估调用量与场景，两个工作日内回复。 <a class="ilink" href="#contact">查看联系方式</a></div></details>
 
-    <!-- ═══ 分类 ═══ -->
-    <div class="grid grid-3" id="helpCats">
-      <a class="card" href="docs.html#quickstart" style="text-decoration:none;color:inherit">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-        <h3>快速开始</h3>
-        <p>安装 SDK、初始化客户端、上报第一个指标的完整指引。</p>
-      </a>
-<a class="card" href="pricing.html#compare" style="text-decoration:none;color:inherit">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-          <h3>账户与计费</h3>
-          <p>版本能力对照、额度查询、发票开具与升降级规则。</p>
-        </a>
-      <a class="card" href="docs.html#api" style="text-decoration:none;color:inherit">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
-        <h3>API 与集成</h3>
-        <p>REST API 参考、Webhook 配置、与现有工具链集成。</p>
-      </a>
-      <a class="card" href="products.html#ingest" style="text-decoration:none;color:inherit">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg></div>
-        <h3>数据接入</h3>
-        <p>Kafka、OTLP、Fluent Bit 等接入方式与管道配置。</p>
-      </a>
-      <a class="card" href="status.html" style="text-decoration:none;color:inherit">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
-        <h3>故障排查</h3>
-        <p>数据延迟、查询超时、告警未触发等问题的定位手册。</p>
-      </a>
-      <a class="card" href="privacy.html" style="text-decoration:none;color:inherit">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 11.5l2 2 4-4.5"/></svg></div>
-        <h3>安全与合规</h3>
-        <p>加密机制、访问控制、审计报告与合规认证说明。</p>
-      </a>
-    </div>
-
-    <!-- ═══ 接入环境要求 ═══ -->
-    <div class="section-head" style="margin-top:64px;margin-bottom:24px">
-      <span class="eyebrow">环境要求</span>
-      <h2>接入前请确认</h2>
-      <p>以下是采集 Agent 的最低运行环境。不满足时可改用 OTLP HTTP，由应用直接上报。</p>
-    </div>
-    <table class="spec-table">
-      <tr><th>项目</th><th>最低要求</th><th>说明</th></tr>
-      <tr><td>操作系统</td><td>Linux（x86_64 / arm64）、Windows、macOS</td><td>提供 deb / rpm 与一键安装脚本</td></tr>
-      <tr><td>内存占用</td><td>512 MB</td><td>空闲环境下实际约 180 MB</td></tr>
-      <tr><td>磁盘占用</td><td>200 MB</td><td>含本地缓存，默认上限 1 GB</td></tr>
-      <tr><td>Kubernetes</td><td>1.19 及以上</td><td>以 DaemonSet 部署，自动感知节点标签</td></tr>
-      <tr><td>出网方向</td><td>ingest.guanlan-data.com:443</td><td>仅需出站，无需开放任何入站端口</td></tr>
-      <tr><td>最小采样间隔</td><td>10 秒</td><td>低于该间隔的采集请求会被拒绝</td></tr>
-    </table>
-
-    <!-- ═══ FAQ ═══ -->
-    <div class="section-head" style="margin-top:64px;margin-bottom:24px">
-      <span class="eyebrow">FAQ</span>
-      <h2>常见问题</h2>
-    </div>
-    <div class="faq" id="faqList">
-      <details>
-        <summary>SDK 上报失败或数据延迟，如何排查？</summary>
-        <div class="a">依次检查：1) API Key 是否有效且有配额；2) 网络能否访问 <code>api.guanlan-data.com</code>；3) SDK 版本是否 ≥ 2.0；4) 在控制台「管道监控」查看采集延迟与丢弃率。仍无法解决请提交工单并附上 SDK 调试日志。</div>
-      </details>
-      <details>
-        <summary>API Key 泄露了怎么办？</summary>
-        <div class="a">立即在控制台「设置 - 密钥管理」中轮换该 Key。轮换后旧 Key 立即失效，建议同时开启双因素认证，并将 Key 纳入密钥管理系统，不要提交到代码仓库。</div>
-      </details>
-      <details>
-        <summary>免费版可以升级到专业版吗？数据会保留吗？</summary>
-        <div class="a">可以，升级即时生效，按日折算差价。升级后数据保留期从 7 天延长至 90 天，升级前已过保留期的数据无法恢复，其余数据完整保留。</div>
-      </details>
-      <details>
-        <summary>支持哪些告警通知渠道？</summary>
-        <div class="a">邮件、短信、电话、Webhook、企业微信、钉钉与飞书。专业版及以上可用全部渠道；免费版支持邮件与 Webhook。</div>
-      </details>
-      <details>
-        <summary>如何导出我的数据？</summary>
-        <div class="a">控制台「设置 - 数据导出」支持按时间范围导出为 JSON/CSV；也可通过 <code>/v2/logs/search</code> 等 API 编程导出。企业版支持导出至你自己的对象存储。</div>
-      </details>
-      <details>
-        <summary>删除账户后数据会被彻底清除吗？</summary>
-        <div class="a">会。删除账户后进入 30 天冷静期，期间可撤销删除；冷静期后所有数据（含备份）彻底清除，法律要求留存的交易记录除外。</div>
-      </details>
-      <details>
-        <summary>免费版具体有哪些限制？</summary>
-        <div class="a">每月 5 GB 摄入额度、7 天数据保留、1 个项目与 3 个仪表盘；告警仅支持邮件与 Webhook 两个渠道，API 为只读查询，不支持数据导出。额度用尽后按 ¥0.35/GB 继续计费，服务不会中断。</div>
-      </details>
-      <details>
-        <summary>支持哪些语言？没有官方 SDK 怎么办？</summary>
-        <div class="a">官方 SDK 覆盖 Java、Go、Python、Node.js 与 Rust，均要求 2.0 及以上版本。其他语言或无法引入依赖的环境，可直接用 OTLP HTTP 推送指标、日志与链路，接入端点见<a href="docs.html#prep">文档的接入前准备</a>。</div>
-      </details>
-      <details>
-        <summary>从 Prometheus / Grafana 迁移要多久？会有停机窗口吗？</summary>
-        <div class="a">没有停机窗口。Prometheus 直接 <code>remote_write</code> 即可接入，Grafana 面板与告警规则支持批量导入，PromQL 兼容、表达式无需改写。建议并行双写 1 - 2 周比对结果后再下线旧系统，详见<a href="products.html#migrate">迁移指南</a>。</div>
-      </details>
-      <details>
-        <summary>支持私有化部署吗？数据会出域吗？</summary>
-        <div class="a">企业版支持专有云与混合云部署，整套平台可运行在你自己的 VPC 或机房，数据完全不出域，同时保留云端版本的全套能力与升级通道。部署形态与交付周期详见<a href="products.html">产品页</a>或联系商务。</div>
-      </details>
-      <details>
-        <summary>我的数据会被用于模型训练或对外提供吗？</summary>
-        <div class="a">不会。客户数据仅用于向你提供服务：不出售、不用于模型训练、不向第三方提供。我们仅在运维必需范围内处理数据（如故障排查），处理记录可在审计日志中查看。详见<a href="privacy.html">隐私政策</a>。</div>
-      </details>
-      <details>
-        <summary>团队协作怎么管理权限？</summary>
-        <div class="a">专业版起支持多成员与项目级 RBAC，可按角色分配查看、编辑与配置告警的权限；企业版在此基础上提供 SSO 单点登录、SCIM 自动开通与离职回收，以及更细粒度的标签级权限。</div>
-      </details>
-    </div>
-
-    <!-- ═══ 联系支持 ═══ -->
-    <div class="cta-band mt-40">
-      <h2>没有找到答案？</h2>
-      <p>提交工单或发送邮件，工作日 2 小时内响应；企业版客户 7×24 小时专属支持。</p>
-      <div class="hero-cta">
-        <a class="btn btn-white btn-lg" href="about.html#contact">提交工单</a>
-        <a class="btn btn-outline-white btn-lg" href="mailto:support@guanlan-data.com">support@guanlan-data.com</a>
+      <div class="card mt-40" id="contact">
+        <h3>联系我们</h3>
+        <p style="color:var(--muted);font-size:13px">技术支持、商务合作与社区交流，任选下列渠道，工作日 24 小时内回复。</p>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg></div>
+            <div><h4>Telegram 频道</h4><a href="https://t.me/tgds100" target="_blank" rel="noopener">t.me/tgds100</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg></div>
+            <div><h4>Telegram 社群</h4><a href="https://t.me/tgds_chat" target="_blank" rel="noopener">t.me/tgds_chat</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg></div>
+            <div><h4>GitHub 仓库</h4><a href="https://github.com/tgds100/SuperEdge" target="_blank" rel="noopener">github.com/tgds100/SuperEdge</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.9.5 2.9.7a2 2 0 011.6 2z"/></svg></div>
+            <div><h4>商务电话</h4><p>027-8755 0120（工作日 9:00–18:00）</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></div>
+            <div><h4>邮箱</h4><p>support@superbuddy-ai.com</p></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><h4>公司地址</h4><p>武汉 · 东湖新技术开发区（光谷）</p></div>
+          </div>
+        </div>
+        <div class="contact-social">
+          <a href="/" title="X" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.8l-5.3-6.9L5.1 22H2l8.1-9.3L1.5 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.1 3.9H5.1L17.7 20z"/></svg></a>
+          <a href="/" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 01-1-2.8h-3v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.8a5.6 5.6 0 00-.8-.1 5.6 5.6 0 105.6 5.6V9.9a7.3 7.3 0 004.3 1.4V8.3a4.3 4.3 0 01-3.3-2.5z"/></svg></a>
+          <a href="/" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg></a>
+          <a href="/" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+          <a href="/" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15.1V8.5l6.1 3.3-6.1 3.3z"/></svg></a>
+          <a href="/" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+        <p style="color:var(--faint);font-size:12.5px;margin-top:16px">服务故障请优先查看<a href="status.html" style="color:var(--brand)">服务状态页</a>。</p>
       </div>
     </div>
-  </div>
+  </section>
 </main>
 
+<!-- ═══ 页脚 ═══ -->
 <footer class="site-footer">
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html">
-          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="url(#glg)"/><path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-          观澜数据
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sbgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sbgf)"/><path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/><circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/></svg>
+          SuperBuddy
         </a>
-        <p>实时数据采集与可观测性平台，服务 4,000+ 工程团队。</p>
+        <p>多模态大模型公司。一个伙伴，多种智能；懂你所见，伴你所想。</p>
         <span class="foot-status"><span class="dot"></span>所有系统正常运行</span>
       </div>
       <div class="foot-col">
-        <h4>产品</h4>
-        <a href="products.html#ingest">观澜采集</a>
-        <a href="products.html#insight">观澜洞察</a>
-        <a href="products.html#radar">观澜雷达</a>
-        <a href="pricing.html">定价</a>
+        <h4>模型</h4>
+        <a href="products.html#v5">SuperBuddy-V5</a>
+        <a href="products.html#flash">V5-Flash</a>
+        <a href="products.html#mini">V5-Mini（免费）</a>
+        <a href="products.html#suite">配套模型家族</a>
+        <a href="products.html#open">开源模型</a>
       </div>
       <div class="foot-col">
         <h4>资源</h4>
@@ -200,8 +136,9 @@
       <div class="foot-col">
         <h4>公司</h4>
         <a href="about.html">关于我们</a>
-        <a href="about.html#milestones">发展历程</a>
-        <a href="about.html#contact">联系我们</a>
+        <a href="about.html#team">团队</a>
+        <a href="about.html#join">加入我们</a>
+        <a href="help.html#contact">联系我们</a>
       </div>
       <div class="foot-col">
         <h4>法律</h4>
@@ -209,9 +146,26 @@
         <a href="terms.html">服务条款</a>
       </div>
     </div>
+    <div class="foot-contact">
+      <div class="foot-links">
+        <a href="https://t.me/tgds100" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram 频道</a>
+        <a href="https://t.me/tgds_chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram 社群</a>
+        <a href="https://github.com/tgds100/SuperEdge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.9.5 2.9.7a2 2 0 011.6 2z"/></svg>027-8755 0120</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>support@superbuddy-ai.com</span>
+      </div>
+      <div class="foot-social">
+        <a href="/" title="X" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.8l-5.3-6.9L5.1 22H2l8.1-9.3L1.5 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.1 3.9H5.1L17.7 20z"/></svg></a>
+        <a href="/" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 01-1-2.8h-3v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.8a5.6 5.6 0 00-.8-.1 5.6 5.6 0 105.6 5.6V9.9a7.3 7.3 0 004.3 1.4V8.3a4.3 4.3 0 01-3.3-2.5z"/></svg></a>
+        <a href="/" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg></a>
+        <a href="/" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+        <a href="/" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15.1V8.5l6.1 3.3-6.1 3.3z"/></svg></a>
+        <a href="/" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
     <div class="foot-bottom">
-      <span>&copy; 2026 观澜数据（上海）科技有限公司</span>
-      <span>沪ICP备2026104377号-1</span>
+      <span>&copy; 2026 超伴智能科技（武汉）有限公司</span>
+      <span>鄂ICP备2026145520号-1</span>
     </div>
   </div>
 </footer>
@@ -222,20 +176,6 @@
   var t=document.getElementById('menuToggle'),m=document.getElementById('menu');
   if(!t||!m)return;
   t.addEventListener('click',function(){m.classList.toggle('open');t.classList.toggle('open');});
-})();
-
-/* FAQ 搜索过滤 */
-(function(){
-  var input=document.getElementById('helpSearch');
-  var items=document.querySelectorAll('#faqList details');
-  if(!input)return;
-  input.addEventListener('input',function(){
-    var q=input.value.trim().toLowerCase();
-    items.forEach(function(d){
-      var txt=d.textContent.toLowerCase();
-      d.style.display=(!q||txt.indexOf(q)>-1)?'':'none';
-    });
-  });
 })();
 </script>
 </body>

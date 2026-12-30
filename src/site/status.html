@@ -3,29 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="观澜数据服务状态：各组件实时可用性、90 天历史运行情况与近期事件记录。">
-<title>服务状态 - 观澜数据</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7a6f'/%3E%3Cpath d='M7 19c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="SuperBuddy 服务状态页：各组件实时运行状态与近期事件记录。">
+<title>服务状态 - SuperBuddy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M16 8l1.7 4.3L22 14l-4.3 1.7L16 20l-1.7-4.3L10 14l4.3-1.7z' fill='white'/%3E%3Ccircle cx='22.5' cy='9.5' r='1.6' fill='rgba(255,255,255,.75)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="page">
 
+<!-- ═══ 顶部导航 ═══ -->
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="index.html">
       <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
-        <defs><linearGradient id="glg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>
-        <rect width="32" height="32" rx="8" fill="url(#glg)"/>
-        <path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <path d="M7 13.5c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3" stroke="rgba(255,255,255,.55)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+        <rect width="32" height="32" rx="8" fill="url(#sbg)"/>
+        <path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/>
+        <circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/>
+        <circle cx="9" cy="23" r="1.3" fill="rgba(255,255,255,.55)"/>
       </svg>
-      观澜数据
+      SuperBuddy
     </a>
     <nav>
       <ul class="menu" id="menu">
         <li><a href="index.html">首页</a></li>
-        <li><a href="products.html">产品</a></li>
+        <li><a href="products.html">模型</a></li>
         <li><a href="docs.html">文档</a></li>
         <li><a href="pricing.html">定价</a></li>
         <li><a href="about.html">关于我们</a></li>
@@ -41,115 +43,65 @@
   </div>
 </header>
 
-<main class="section" style="padding-top:48px">
-  <div class="container" style="max-width:860px">
-    <div class="section-head">
-      <span class="eyebrow">Service Status</span>
-      <h2>服务状态</h2>
-      <p>各组件实时可用性与 90 天历史运行情况。页面每 60 秒自动刷新。</p>
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <h1>服务状态</h1>
+      <p class="lead">全部组件运行正常。实时指标也可通过公开状态接口查询：<code style="font-family:var(--mono);font-size:13px;color:var(--brand)">GET /api/v1/status</code></p>
     </div>
+  </section>
 
-    <div class="status-hero">
-      <div class="icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+  <section class="section" style="padding-top:32px">
+    <div class="container" style="max-width:820px">
+      <div class="status-list">
+        <div class="status-row"><span class="s-dot s-ok"></span><span class="s-name">API 网关</span><span class="s-uptime">90 天可用性 99.98%</span></div>
+        <div class="status-row"><span class="s-dot s-ok"></span><span class="s-name">对话 API<span class="s-path">/api/v1/chat</span></span><span class="s-uptime">90 天可用性 99.97%</span></div>
+        <div class="status-row"><span class="s-dot s-ok"></span><span class="s-name">实时多模态通道（Beta）<span class="s-path">/v2beta</span></span><span class="s-uptime">90 天可用性 99.91%</span></div>
+        <div class="status-row"><span class="s-dot s-ok"></span><span class="s-name">用量遥测接入<span class="s-path">/telemetry/ingest</span></span><span class="s-uptime">90 天可用性 99.99%</span></div>
+        <div class="status-row"><span class="s-dot s-ok"></span><span class="s-name">推送网关<span class="s-path">/push/gateway</span></span><span class="s-uptime">90 天可用性 99.98%</span></div>
+        <div class="status-row"><span class="s-dot s-ok"></span><span class="s-name">模型目录 / 状态接口<span class="s-path">/api/v1</span></span><span class="s-uptime">90 天可用性 100%</span></div>
+        <div class="status-row"><span class="s-dot s-ok"></span><span class="s-name">开发者控制台</span><span class="s-uptime">90 天可用性 99.96%</span></div>
       </div>
-      <div>
-        <b>所有系统正常运行</b>
-        <span id="checkedAt">最近检查：--</span>
-      </div>
-      <form class="sub-form" id="subForm" style="margin-left:auto">
-        <input type="email" id="subEmail" placeholder="订阅状态更新" aria-label="订阅状态更新邮箱" required>
-        <button class="btn btn-ghost btn-sm" type="submit">订阅</button>
-      </form>
-    </div>
-    <p class="sub-ok" id="subOk" hidden>已订阅。服务状态变更或计划内维护时，我们会向该邮箱发送通知。</p>
 
-    <div class="status-list">
-      <div class="status-row">
-        <span class="name">API 网关</span>
-        <span class="st">正常</span>
-        <span class="uptime" data-uptime="99.995"></span>
-        <span class="pct">99.99%</span>
+      <h2 style="font-size:18px;margin:44px 0 16px">近期事件</h2>
+      <div class="event resolved">
+        <h4>Realtime 通道部分会话延迟升高</h4>
+        <div class="ev-meta">已恢复 · 发生于上月末，持续 26 分钟</div>
+        <p>内测扩容期间部分区域会话建立延迟升高，已通过扩容与连接调度优化解决。该问题未影响对话 API。</p>
       </div>
-      <div class="status-row">
-        <span class="name">数据采集</span>
-        <span class="st">正常</span>
-        <span class="uptime" data-uptime="99.998"></span>
-        <span class="pct">99.99%</span>
+      <div class="event resolved">
+        <h4>控制台账单页间歇性 5xx</h4>
+        <div class="ev-meta">已恢复 · 发生于上季度，持续 41 分钟</div>
+        <p>账单聚合服务一处缓存失效导致间歇性错误，API 调用与计费不受影响，已修复并补充告警规则。</p>
       </div>
-      <div class="status-row">
-        <span class="name">查询引擎</span>
-        <span class="st">正常</span>
-        <span class="uptime" data-uptime="99.982"></span>
-        <span class="pct">99.98%</span>
-      </div>
-      <div class="status-row">
-        <span class="name">告警通知</span>
-        <span class="st">正常</span>
-        <span class="uptime" data-uptime="99.999"></span>
-        <span class="pct">99.99%</span>
-      </div>
-      <div class="status-row">
-        <span class="name">控制台</span>
-        <span class="st">正常</span>
-        <span class="uptime" data-uptime="99.997"></span>
-        <span class="pct">99.99%</span>
+      <div class="event resolved">
+        <h4>视频生成任务队列积压</h4>
+        <div class="ev-meta">已恢复 · 发生于本季度初，持续 2 小时 10 分</div>
+        <p>一次模型版本灰度发布导致任务调度吞吐下降，已回滚调度策略并完成积压任务清空。</p>
       </div>
     </div>
-
-    <h2 style="font-size:19px;font-weight:600;margin:40px 0 16px">近期事件</h2>
-
-    <div class="incident">
-      <div class="head">
-        <span class="lv lv-ok">已解决</span>
-        <b>查询引擎短暂延迟升高</b>
-        <time>2026-10-09</time>
-      </div>
-      <p>14:22 - 15:05（UTC+8），部分区域查询 P95 延迟升至 45ms。经定位为一次热点分片重分布，已完成扩容，无数据丢失。事后复盘报告已发布至帮助中心。</p>
-    </div>
-
-    <div class="incident">
-      <div class="head">
-        <span class="lv lv-ok">已解决</span>
-        <b>告警通知延迟</b>
-        <time>2026-09-21</time>
-      </div>
-      <p>09:40 - 10:12（UTC+8），短信通道供应商出现短时拥堵，告警通知延迟约 3 分钟。已切换备用通道并恢复，期间 Webhook 与企业微信渠道未受影响。</p>
-    </div>
-
-    <div class="incident">
-      <div class="head">
-        <span class="lv lv-ok">已解决</span>
-        <b>控制台登录间歇性失败</b>
-        <time>2026-08-15</time>
-      </div>
-      <p>16:05 - 16:33（UTC+8），部分用户在登录时遇到 502 错误。根因为会话服务一次配置推送异常，回滚后恢复。数据面（SDK 上报与查询）全程未受影响。</p>
-    </div>
-
-    <div class="text-center mt-40">
-      <p style="color:var(--muted);margin-bottom:14px">想在故障发生时第一时间收到通知？</p>
-      <a class="btn btn-primary btn-lg" href="help.html">订阅状态通知</a>
-    </div>
-  </div>
+  </section>
 </main>
 
+<!-- ═══ 页脚 ═══ -->
 <footer class="site-footer">
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html">
-          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="url(#glg)"/><path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-          观澜数据
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sbgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sbgf)"/><path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/><circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/></svg>
+          SuperBuddy
         </a>
-        <p>实时数据采集与可观测性平台，服务 4,000+ 工程团队。</p>
+        <p>多模态大模型公司。一个伙伴，多种智能；懂你所见，伴你所想。</p>
         <span class="foot-status"><span class="dot"></span>所有系统正常运行</span>
       </div>
       <div class="foot-col">
-        <h4>产品</h4>
-        <a href="products.html#ingest">观澜采集</a>
-        <a href="products.html#insight">观澜洞察</a>
-        <a href="products.html#radar">观澜雷达</a>
-        <a href="pricing.html">定价</a>
+        <h4>模型</h4>
+        <a href="products.html#v5">SuperBuddy-V5</a>
+        <a href="products.html#flash">V5-Flash</a>
+        <a href="products.html#mini">V5-Mini（免费）</a>
+        <a href="products.html#suite">配套模型家族</a>
+        <a href="products.html#open">开源模型</a>
       </div>
       <div class="foot-col">
         <h4>资源</h4>
@@ -161,8 +113,9 @@
       <div class="foot-col">
         <h4>公司</h4>
         <a href="about.html">关于我们</a>
-        <a href="about.html#milestones">发展历程</a>
-        <a href="about.html#contact">联系我们</a>
+        <a href="about.html#team">团队</a>
+        <a href="about.html#join">加入我们</a>
+        <a href="help.html#contact">联系我们</a>
       </div>
       <div class="foot-col">
         <h4>法律</h4>
@@ -170,9 +123,26 @@
         <a href="terms.html">服务条款</a>
       </div>
     </div>
+    <div class="foot-contact">
+      <div class="foot-links">
+        <a href="https://t.me/tgds100" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram 频道</a>
+        <a href="https://t.me/tgds_chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram 社群</a>
+        <a href="https://github.com/tgds100/SuperEdge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.9.5 2.9.7a2 2 0 011.6 2z"/></svg>027-8755 0120</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>support@superbuddy-ai.com</span>
+      </div>
+      <div class="foot-social">
+        <a href="/" title="X" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.8l-5.3-6.9L5.1 22H2l8.1-9.3L1.5 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.1 3.9H5.1L17.7 20z"/></svg></a>
+        <a href="/" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 01-1-2.8h-3v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.8a5.6 5.6 0 00-.8-.1 5.6 5.6 0 105.6 5.6V9.9a7.3 7.3 0 004.3 1.4V8.3a4.3 4.3 0 01-3.3-2.5z"/></svg></a>
+        <a href="/" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg></a>
+        <a href="/" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+        <a href="/" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15.1V8.5l6.1 3.3-6.1 3.3z"/></svg></a>
+        <a href="/" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
     <div class="foot-bottom">
-      <span>&copy; 2026 观澜数据（上海）科技有限公司</span>
-      <span>沪ICP备2026104377号-1</span>
+      <span>&copy; 2026 超伴智能科技（武汉）有限公司</span>
+      <span>鄂ICP备2026145520号-1</span>
     </div>
   </div>
 </footer>
@@ -183,41 +153,6 @@
   var t=document.getElementById('menuToggle'),m=document.getElementById('menu');
   if(!t||!m)return;
   t.addEventListener('click',function(){m.classList.toggle('open');t.classList.toggle('open');});
-})();
-
-/* 最近检查时间 */
-(function(){
-  var el=document.getElementById('checkedAt');
-  function tick(){
-    var d=new Date();
-    var p=n=>String(n).padStart(2,'0');
-    el.textContent='最近检查：'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
-  }
-  tick();setInterval(tick,1000);
-})();
-
-/* 生成 90 天可用性条 */
-(function(){
-  document.querySelectorAll('.uptime').forEach(function(box){
-    var html='';
-    for(var i=0;i<90;i++){
-      var h=Math.max(35,60+Math.random()*40);
-      html+='<i style="height:'+h+'%"></i>';
-    }
-    box.innerHTML=html;
-  });
-})();
-/* 订阅状态更新 */
-(function(){
-  var f=document.getElementById('subForm'),ok=document.getElementById('subOk');
-  if(!f||!ok)return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var v=document.getElementById('subEmail').value.trim();
-    if(!v||v.indexOf('@')<1){document.getElementById('subEmail').focus();return;}
-    ok.hidden=false;
-    f.style.display='none';
-  });
 })();
 </script>
 </body>

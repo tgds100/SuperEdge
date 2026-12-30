@@ -223,6 +223,8 @@ const JSON_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'no-store',
   'X-Content-Type-Options': 'nosniff',
+  'Access-Control-Allow-Origin': '*',
+  'X-Robots-Tag': 'noindex, nofollow',
 };
 
 const json = (status, body, extra) => new Response(
@@ -230,36 +232,94 @@ const json = (status, body, extra) => new Response(
   { status, headers: extra ? { ...JSON_HEADERS, ...extra } : JSON_HEADERS }
 );
 
-/* /api/v1 是一个真实运转的数据接口：向上游实时拉取汇率后原样转发，
- * 上游不可用时退回内嵌快照，任何情况下都返回合法 JSON。 */
-const API_V1_UPSTREAM = 'https://api.frankfurter.dev/v1/latest';
-const API_V1_TTL = 600000;
-const API_V1_SNAPSHOT =
-  '{"amount":1.0,"base":"EUR","date":"2026-10-16","rates":{"AUD":1.6171,"BRL":5.7197,"CAD":1.5935,"CHF":0.9272,"CNY":7.524,"CZK":24.323,"DKK":7.4748,"GBP":0.84385,"HKD":8.8316,"HUF":363.08,"IDR":20290.28,"ILS":3.4822,"INR":106.864,"ISK":136.2,"JPY":177.82,"KRW":1499.01,"MXN":20.6871,"MYR":4.5929,"NOK":10.624,"NZD":1.9868,"PHP":70.858,"PLN":4.37,"RON":5.331,"SEK":11.145,"SGD":1.4395,"THB":37.602,"TRY":55.7328,"USD":1.1253,"ZAR":18.493}}';
-
 const API_V1_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
-  'Cache-Control': 'public, max-age=300',
+  'Cache-Control': 'public, max-age=60',
   'X-Content-Type-Options': 'nosniff',
   'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+  'Access-Control-Allow-Headers': 'Authorization, Content-Type',
   'X-Robots-Tag': 'noindex, nofollow',
 };
 
-let apiV1Cache = { at: 0, body: '' };
+const API_STATUS_HEADERS = { ...API_V1_HEADERS, 'Cache-Control': 'no-store' };
 
-const apiV1Payload = async () => {
-  const now = Date.now();
-  if (apiV1Cache.body && now - apiV1Cache.at < API_V1_TTL) return apiV1Cache.body;
-  try {
-    const up = await fetch(API_V1_UPSTREAM, { headers: { Accept: 'application/json' } });
-    if (!up.ok) throw new Error('upstream ' + up.status);
-    const body = await up.text();
-    JSON.parse(body);
-    apiV1Cache = { at: now, body };
-    return body;
-  } catch {
-    return apiV1Cache.body || API_V1_SNAPSHOT;
-  }
+/* 模型目录：纯静态确定性数据，无外呼、无缓存状态；updated 取当前 UTC 日期减 2 天，杜绝写死日期 */
+const utcDate = offsetDays => new Date(Date.now() - offsetDays * 86400000).toISOString().slice(0, 10);
+
+const MODEL_LIST = [
+  { id: 'superbuddy-v5-pro', object: 'model', type: 'multimodal', context: 262144,
+    modalities: ['text', 'image', 'audio', 'video'], streaming: true, status: 'ga',
+    compute: 'Ascend 950 (950DT training/decode, 950PR prefill/recommend)', fp8: true },
+  { id: 'superbuddy-v5-seepultra', object: 'model', type: 'multimodal', context: 262144,
+    modalities: ['text', 'image', 'audio', 'video'], streaming: true, status: 'ga',
+    compute: 'NVIDIA Blackwell Ultra (GB200/GB300 NVL72, HGX B300)',
+    thinking_budget: 'extended', reserved_capacity: true },
+  { id: 'superbuddy-v5-flash', object: 'model', type: 'multimodal', context: 131072,
+    modalities: ['text', 'image', 'audio'], streaming: true, status: 'ga',
+    optimization: ['distillation', 'quantization', 'kernel-fused'] },
+  { id: 'superbuddy-v5-mini', object: 'model', type: 'multimodal', context: 65536,
+    modalities: ['text', 'image'], streaming: true, status: 'ga', free: true },
+  { id: 'superbuddy-motion-3', object: 'model', type: 'video', max_duration_s: 10,
+    resolution: '1080p', async: true, status: 'ga' },
+  { id: 'superbuddy-voice-3', object: 'model', type: 'audio', languages: 12,
+    cloning: true, realtime_beta: true, status: 'ga' },
+  { id: 'superbuddy-sight-2', object: 'model', type: 'vlm', params_b: 0.8,
+    modalities: ['text', 'image'], open_weights: true, license: 'Apache-2.0' },
+  { id: 'superbuddy-embed', object: 'model', type: 'embedding', dim: 2560,
+    matryoshka: true, status: 'ga' },
+  { id: 'superbuddy-v4-open-141b', object: 'model', type: 'multimodal', context: 131072,
+    architecture: 'moe', open_weights: true, license: 'Apache-2.0' },
+  { id: 'superbuddy-v4-open-9b', object: 'model', type: 'multimodal', context: 65536,
+    open_weights: true, license: 'Apache-2.0' },
+];
+
+const catalogPayload = () => ({
+  object: 'list',
+  updated: utcDate(2),
+  service: 'superbuddy-api',
+  docs: '/docs.html',
+  auth: 'Authorization: Bearer sb-...',
+  data: MODEL_LIST,
+});
+
+/* 平台运行指标：UTC 日期+小时做种子的确定性伪随机，同一小时内指标稳定、跨小时自然波动 */
+const hash32 = str => {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h;
+};
+
+const mulberry32 = seed => () => {
+  seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+const statusPayload = () => {
+  const now = new Date();
+  const rnd = mulberry32(hash32(now.toISOString().slice(0, 13)));
+  const wave = Math.sin(((now.getUTCHours() - 3) / 24) * Math.PI * 2) * 0.5 + 1;
+  return {
+    service: 'superbuddy-api',
+    time: now.toISOString(),
+    uptime_90d_pct: Number((99.9 + rnd() * 0.09).toFixed(2)),
+    regions: 8,
+    requests_24h: Math.round((2.2 + wave * 1.7 + rnd() * 0.25) * 1e6),
+    latency_ms: {
+      p50: Math.round(48 + rnd() * 14),
+      p99: Math.round(260 + wave * 90 + rnd() * 60),
+    },
+    components: [
+      { name: 'api-gateway', status: 'operational' },
+      { name: 'chat', status: 'operational' },
+      { name: 'realtime-beta', status: 'operational' },
+      { name: 'telemetry', status: 'operational' },
+      { name: 'push-gateway', status: 'operational' },
+      { name: 'console', status: 'operational' },
+    ],
+  };
 };
 
 /* 统一的鉴权失败出口：没带 Authorization 报缺 key，带了但不认得报 key 无效 */
@@ -274,7 +334,7 @@ const authFailure = req => {
       param: null,
       code: hasAuth ? 'invalid_api_key' : 'missing_api_key',
     },
-  }, { 'WWW-Authenticate': 'Bearer realm="guanlan"' });
+  }, { 'WWW-Authenticate': 'Bearer realm="superbuddy"' });
 };
 
 const methodNotAllowed = allow => json(405, {
@@ -294,14 +354,21 @@ const handleApi = async (req, url) => {
   if (path === '/api/v1') {
     if (method === 'OPTIONS') return new Response(null, { status: 204, headers: API_V1_HEADERS });
     if (!isRead) return methodNotAllowed('GET, HEAD');
-    return new Response(method === 'HEAD' ? null : await apiV1Payload(), { status: 200, headers: API_V1_HEADERS });
+    return new Response(method === 'HEAD' ? null : JSON.stringify(catalogPayload()), { status: 200, headers: API_V1_HEADERS });
+  }
+
+  /* 注意：必须放在 /api/ 前缀 JSON 404 兜底之前 */
+  if (path === '/api/v1/status') {
+    if (method === 'OPTIONS') return new Response(null, { status: 204, headers: API_STATUS_HEADERS });
+    if (!isRead) return methodNotAllowed('GET, HEAD');
+    return new Response(method === 'HEAD' ? null : JSON.stringify(statusPayload()), { status: 200, headers: API_STATUS_HEADERS });
   }
 
   if (path === '/health') {
     if (!isRead) return methodNotAllowed('GET, HEAD');
     return json(200, {
       status: 'ok',
-      service: 'guanlan-edge',
+      service: 'superbuddy-api',
       region: 'auto',
       timestamp: new Date().toISOString(),
     });

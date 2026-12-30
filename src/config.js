@@ -4,21 +4,22 @@
  * 本文件零依赖，打包时会被提升到产物最顶部，
  * 在 Cloudflare 在线编辑器里第一屏就能看到已注入的凭据与可调参数。
  *
- * 当前四项凭据已写为固定字面量，重复打包沿用不轮换。
- *   若把某项改回 __SE_ID__ / __SE_PASS__ / __SE_KEY__ / __SE_PIN__ 占位符，
- *   打包器才会对该项每次生成随机值。build/credentials.json 始终记录产物实际使用的凭据。
+ * 下方四项凭据只是示例值：每次执行 node build/bundle.mjs 打包时，
+ *   打包器都会随机生成一套全新凭据，覆盖注入到产物顶部对应位置，并同步写入
+ *   build/credentials.json（忘记凭据时可在那里查询，或打开产物顶部 CFG 查看）。
+ *   源码里的示例值不会进入产物，也不会被回写；用法细节见 build/打包工具.md。
  */
 
-export const APP_VERSION = '2.1.7';
+export const APP_VERSION = '2.2.0';
 
 export const CFG = {
   // ─── 身份 ───
-  id: '84f07c1a-a99b-414e-9554-bfd6c97d798b',        // VLESS 节点标识，标准 36 位 UUID
-  pass: 'fQSngyM6NZKNVjAr',    // Trojan 密码，明文，长度 ≥ 8
+  id: '84f07c1a-a99b-414e-9554-bfd6c97d798b',        // VLESS 节点标识，标准 36 位 UUID（示例值，打包时被随机凭据覆盖）
+  pass: 'fQSngyM6NZKNVjAr',    // Trojan 密码，明文，长度 ≥ 8（示例值，打包时被随机凭据覆盖）
 
   // ─── 面板安全 ───
-  panelKey: 'kou7bSZ8i4XQEmdf', // 入口暗号：/?panel=<panelKey> 才会出现登录页
-  panelPin: 'YGtSANyK6cdVZbNb', // 登录口令，服务端校验，长度 ≥ 8
+  panelKey: 'kou7bSZ8i4XQEmdf', // 入口暗号：/?panel=<panelKey> 才会出现登录页（示例值，打包时被随机凭据覆盖）
+  panelPin: 'YGtSANyK6cdVZbNb', // 登录口令，服务端校验，长度 ≥ 8（示例值，打包时被随机凭据覆盖）
 
   // ─── 路由 ───
   // 接入路径。命名模仿常见 API 服务的长连接端点，分散被探测封锁的风险。

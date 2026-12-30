@@ -3,29 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="观澜数据定价：免费版、专业版、企业版。按摄入量计费，随时升级降级，无需信用卡即可开始。">
-<title>定价 - 观澜数据</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7a6f'/%3E%3Cpath d='M7 19c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="SuperBuddy 定价：V5-Mini 免费开放，V5-Flash 与 V5-Pro 按 token 计费，V5-SeepUltra 专属容量，Motion 3 按秒，Voice 3 按字符，开源模型免费下载。">
+<title>定价 - SuperBuddy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M16 8l1.7 4.3L22 14l-4.3 1.7L16 20l-1.7-4.3L10 14l4.3-1.7z' fill='white'/%3E%3Ccircle cx='22.5' cy='9.5' r='1.6' fill='rgba(255,255,255,.75)'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="page">
 
+<!-- ═══ 顶部导航 ═══ -->
 <header class="site-header">
   <div class="container nav-wrap">
     <a class="brand" href="index.html">
       <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
-        <defs><linearGradient id="glg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d9488"/><stop offset="1" stop-color="#0e7490"/></linearGradient></defs>
-        <rect width="32" height="32" rx="8" fill="url(#glg)"/>
-        <path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-        <path d="M7 13.5c2.6 0 3.2-3 5.7-3 2.4 0 3 3 5.6 3 2.5 0 3.2-3 5.7-3" stroke="rgba(255,255,255,.55)" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        <defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+        <rect width="32" height="32" rx="8" fill="url(#sbg)"/>
+        <path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/>
+        <circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/>
+        <circle cx="9" cy="23" r="1.3" fill="rgba(255,255,255,.55)"/>
       </svg>
-      观澜数据
+      SuperBuddy
     </a>
     <nav>
       <ul class="menu" id="menu">
         <li><a href="index.html">首页</a></li>
-        <li><a href="products.html">产品</a></li>
+        <li><a href="products.html">模型</a></li>
         <li><a href="docs.html">文档</a></li>
         <li><a href="pricing.html" class="active">定价</a></li>
         <li><a href="about.html">关于我们</a></li>
@@ -33,7 +35,7 @@
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="help.html">帮助中心</a>
-      <a class="btn btn-primary btn-sm" href="#plans">免费开始</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">免费开始</a>
       <button class="menu-toggle" id="menuToggle" aria-label="打开菜单">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -42,181 +44,127 @@
 </header>
 
 <main>
-  <section class="section" id="plans">
+  <section class="page-hero">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">定价</span>
-        <h2>从免费开始，按增长付费</h2>
-        <p>所有版本均包含完整的数据接入与查询能力，差异仅在配额与高级功能。</p>
-      </div>
+      <h1>定价</h1>
+      <p class="lead">按用量计费，无最低消费。V5-Mini 永久免费，开源模型免费下载——先用起来，再谈规模。</p>
+    </div>
+  </section>
 
-      <div class="price-grid">
-        <!-- 免费版 -->
+  <!-- ═══ V5 四档 ═══ -->
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="grid grid-4">
         <div class="price-card">
-          <h3>免费版</h3>
-          <p class="desc">适合个人项目与前期验证</p>
-          <div class="price-num"><b>¥0</b><span>/ 永久免费</span></div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>5GB</b> / 月 数据摄入</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>7 天</b>数据保留</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>1 个</b>项目 · 3 个仪表盘</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>指标 / 日志 / 链路全功能</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>社区支持</span></li>
+          <div class="price-name">V5-Mini</div>
+          <div class="price-desc">小参数版 · 入门首选</div>
+          <div class="price-num">$0<small> / 永久免费</small></div>
+          <ul class="price-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>64K 上下文 · 文本 / 图像</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>15 RPM / 100 万 TPM</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>实名认证免费提升限额</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>无需信用卡</li>
           </ul>
-          <a class="btn btn-ghost btn-block" href="about.html#contact">免费开始</a>
+          <a class="btn btn-primary btn-block" href="docs.html#quickstart">免费开始</a>
         </div>
-
-        <!-- 专业版 -->
-        <div class="price-card hot">
-          <span class="hot-tag">最受欢迎</span>
-          <h3>专业版</h3>
-          <p class="desc">适合成长中的产品团队</p>
-          <div class="price-num"><b>¥299</b><span>/ 月起</span></div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>500GB</b> / 月 数据摄入</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>90 天</b>数据保留</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>无限</b>项目与仪表盘</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><a href="products.html#radar">观澜雷达</a>告警全功能 · 值班排班</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>API 访问 · 数据导出</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>工单支持 · 工作日 4 小时响应</span></li>
+        <div class="price-card pop">
+          <span class="pop-tag">最多人用</span>
+          <div class="price-name">V5-Flash</div>
+          <div class="price-desc">速度优化版 · 交互场景</div>
+          <div class="price-num">$0.15<small> / 百万输入 token</small></div>
+          <ul class="price-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>输出 $0.60 / 百万 token</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>128K 上下文 · 三模态</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>500 RPM / 800 万 TPM</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>流式优先调度</li>
           </ul>
-          <a class="btn btn-primary btn-block" href="about.html#contact">开始 14 天试用</a>
+          <a class="btn btn-ghost btn-block" href="docs.html#quickstart">开始使用</a>
         </div>
-
-        <!-- 企业版 -->
         <div class="price-card">
-          <h3>企业版</h3>
-          <p class="desc">适合强合规与大规模场景</p>
-          <div class="price-num"><b>定制</b><span>/ 按年签约</span></div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>无限</b>数据摄入</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>自定义</b>保留策略与冷存储</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>SSO / SCIM · 细粒度 RBAC</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>专有云 / 混合云部署</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>99.99% SLA · 专属客户成功经理</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>等保 / ISO / SOC 2 审计支持</span></li>
+          <div class="price-name">V5-Pro</div>
+          <div class="price-desc">满血版 · 昇腾算力</div>
+          <div class="price-num">$2.00<small> / 百万输入 token</small></div>
+          <ul class="price-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>输出 $8.00 / 百万 token</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>256K 上下文 · 全模态</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>FP8 原生推理</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>企业配额单独核定</li>
           </ul>
-          <a class="btn btn-ghost btn-block" href="about.html#contact">联系销售</a>
+          <a class="btn btn-ghost btn-block" href="docs.html#quickstart">开始使用</a>
         </div>
-      </div>
-      <div class="note-bar mt-40">
-        <span class="nb-ico">i</span>
-        <div>三个版本都<b>无需信用卡</b>。提交邮箱后由人工开通账号，工作日平均 10 分钟内完成，控制台访问地址与首个 API Key 会发送到你的邮箱；企业客户可指定开通时间与迁移窗口。</div>
+        <div class="price-card">
+          <div class="price-name">V5-SeepUltra</div>
+          <div class="price-desc">满血版 · 专属算力池</div>
+          <div class="price-num">定制<small> / <a class="ilink" href="help.html#contact">联系销售</a></small></div>
+          <ul class="price-feat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Blackwell Ultra 专属容量</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>更大思考预算 · 更低 P99</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>专属吞吐与 SLA 保障</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>企业 / 科研机构适用</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="help.html#contact">联系销售</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ 计费说明 ═══ -->
-  <section class="section">
+  <!-- ═══ 配套与开源 ═══ -->
+  <section class="section section-soft">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">计费说明</span>
-        <h2>透明计费，没有隐藏项</h2>
+        <span class="eyebrow">配套模型与开源</span>
+        <h2>生成、理解与检索的计价</h2>
       </div>
-      <div class="grid grid-3">
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-          <h3>按摄入量计费</h3>
-          <p>只为你实际摄入的数据付费，压缩后按原始大小统计，查询与存储不额外收费。</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.6-6.4M21 3v6h-6"/></svg></div>
-          <h3>随时升降级</h3>
-          <p>版本变更即时生效，按日折算差价。降级从下个计费周期开始，已付费用不浪费。</p>
-        </div>
-        <div class="card">
-          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6"/></svg></div>
-          <h3>对公与发票</h3>
-          <p>支持对公转账与增值税专用发票，企业版可签年度框架协议，按季度结算。</p>
-        </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>模型</th><th>计价方式</th><th>价格</th><th>备注</th></tr></thead>
+          <tbody>
+            <tr><td><b>Motion 3</b> · 视频生成</td><td>按秒</td><td>$0.10 / 秒（1080p）</td><td>720p 减半，异步任务制</td></tr>
+            <tr><td><b>Voice 3</b> · 语音生成</td><td>按字符</td><td>$15 / 百万字符</td><td>声音克隆首次授权免费</td></tr>
+            <tr><td><b>Embed</b> · 向量化</td><td>按 token</td><td>$0.02 / 百万 token</td><td>支持可变维度截断</td></tr>
+            <tr class="hl"><td><b>V4-Open-141B / 9B</b> · 开源</td><td>—</td><td><b>免费下载</b></td><td>Apache 2.0 可商用；托管推理版本按用量计费</td></tr>
+            <tr class="hl"><td><b>Sight 2</b> · 端侧文档理解</td><td>—</td><td><b>免费下载</b></td><td>0.8B 参数，Apache 2.0；云端 API 按 Flash 价 3 折</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p class="duo-same">所有价格均为美元计价、不含税；充值余额永久有效。企业年度框架与科研公益计划请<a class="ilink" href="help.html#contact">联系销售</a>。</p>
     </div>
   </section>
 
-  <!-- ═══ 版本能力对照 ═══ -->
-  <section class="section section-soft" id="compare">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">版本对照</span>
-        <h2>三个版本，具体差在哪</h2>
-        <p>接入与查询能力三个版本完全一致，差异集中在配额、告警能力、权限颗粒度与支持方式。</p>
-      </div>
-      <table class="spec-table wide">
-        <tr><th class="lead">能力</th><th class="mid">免费版</th><th class="mid">专业版</th><th class="mid">企业版</th></tr>
-        <tr><td><b>月度摄入额度</b></td><td class="mid">5 GB</td><td class="mid">500 GB</td><td class="mid">不限</td></tr>
-        <tr><td><b>数据保留</b></td><td class="mid">7 天</td><td class="mid">90 天</td><td class="mid">自定义</td></tr>
-        <tr><td><b>项目 / 仪表盘</b></td><td class="mid">1 个项目 · 3 个仪表盘</td><td class="mid">无限</td><td class="mid">无限</td></tr>
-        <tr><td><b>指标 · 日志 · 链路</b></td><td class="mid"><span class="yes">✓</span></td><td class="mid"><span class="yes">✓</span></td><td class="mid"><span class="yes">✓</span></td></tr>
-        <tr><td><b>PromQL 查询与仪表盘</b></td><td class="mid"><span class="yes">✓</span></td><td class="mid"><span class="yes">✓</span></td><td class="mid"><span class="yes">✓</span></td></tr>
-        <tr><td><b>告警通知渠道</b></td><td class="mid">邮件 · Webhook</td><td class="mid">全渠道（含短信 / 电话 / 企微 / 钉钉 / 飞书）</td><td class="mid">全渠道 + 自定义网关</td></tr>
-        <tr><td><b>异常检测与告警收敛</b></td><td class="mid"><span class="dash">—</span></td><td class="mid"><span class="yes">✓</span></td><td class="mid"><span class="yes">✓</span></td></tr>
-        <tr><td><b>API 与数据导出</b></td><td class="mid">只读查询 API</td><td class="mid">完整 API + JSON / CSV 导出</td><td class="mid">完整 API + 对象存储导出</td></tr>
-        <tr><td><b>协作与权限</b></td><td class="mid">单人</td><td class="mid">团队协作 · RBAC</td><td class="mid">SSO / SCIM · 细粒度 RBAC</td></tr>
-        <tr><td><b>部署形态</b></td><td class="mid">云托管</td><td class="mid">云托管</td><td class="mid">云托管 / 专有云 / 混合云</td></tr>
-        <tr><td><b>支持方式</b></td><td class="mid">社区</td><td class="mid">工单 · 工作日 4 小时响应</td><td class="mid">客户成功经理 · 7×24 热线</td></tr>
-        <tr><td><b>合规与审计</b></td><td class="mid"><span class="dash">—</span></td><td class="mid"><span class="dash">—</span></td><td class="mid">等保三级 · ISO 27001 · SOC 2</td></tr>
-      </table>
-      <div class="note-bar mt-40">
-        <span class="nb-ico">¥</span>
-        <div><b>算一笔：</b>专业版 ¥299/月 含 500 GB 额度。某月实际摄入 640 GB，超额 140 GB × ¥0.35/GB = ¥49，当月账单 <b>¥348</b>。达到 80% 额度（即 400 GB）时我们会邮件提醒，也可在控制台设置月度预算上限，达到后暂停摄入而非产生意外费用。</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 定价 FAQ ═══ -->
+  <!-- ═══ FAQ 摘要 ═══ -->
   <section class="section">
     <div class="container" style="max-width:760px">
-      <div class="section-head">
-        <span class="eyebrow">常见问题</span>
-        <h2>关于定价</h2>
+      <div class="section-head" style="margin-bottom:32px">
+        <span class="eyebrow">计费常见问题</span>
+        <h2>关于账单，你可能想知道</h2>
       </div>
-      <div class="faq">
-        <details>
-          <summary>超出套餐额度会发生什么？</summary>
-          <div class="a">不会停止服务。超出部分按 ¥0.35/GB 继续计费，并在达到 80% 额度时发送提醒。你也可以设置月度预算上限，达到后暂停摄入。</div>
-        </details>
-        <details>
-          <summary>免费版有使用期限吗？</summary>
-          <div class="a">没有。免费版永久有效，无需信用卡，适合个人项目与前期验证。当团队成长需要更高配额时，可随时升级。</div>
-        </details>
-        <details>
-          <summary>试用期结束后数据会保留吗？</summary>
-          <div class="a">会。试用结束后如未订阅，账户自动转为免费版，已摄入数据在 7 天保留期内仍可查询，升级后立即恢复完整访问。</div>
-        </details>
-        <details>
-          <summary>支持哪些付款方式？</summary>
-          <div class="a">在线支付支持微信支付与支付宝；企业版支持对公转账。所有订单均可开具增值税普通发票或专用发票。</div>
-        </details>
-        <details>
-          <summary>教育或开源项目有优惠吗？</summary>
-          <div class="a">有。认证的开源项目可申请专业版免费额度，学生与教育机构享受 5 折优惠，请通过帮助中心提交申请。</div>
-        </details>
-      </div>
-      <div class="text-center mt-40">
-        <p style="color:var(--muted);margin-bottom:14px">还有其他问题？</p>
-        <a class="btn btn-ghost btn-lg" href="help.html">访问帮助中心</a>
-      </div>
+      <details class="faq"><summary>免费档真的不限功能吗？</summary><div class="faq-body">是。V5-Mini 与付费档共享同一套接口与能力，差异只在速率上限。实名认证后限额自动提升，全程免费。</div></details>
+      <details class="faq"><summary>流式请求怎么计费？</summary><div class="faq-body">与普通请求一致，按实际消耗的输入与输出 token 计费，流式不产生额外费用。</div></details>
+      <details class="faq"><summary>失败请求会计费吗？</summary><div class="faq-body">服务端错误（5xx）与触发速率限制（429）的请求不计费；参数错误（4xx）在部分 token 已被处理时按实际消耗计。</div></details>
+      <details class="faq"><summary>可以开发票吗？</summary><div class="faq-body">支持对公转账与增值税专用发票，企业年度框架合同请<a class="ilink" href="help.html#contact">联系销售</a>洽谈。</div></details>
     </div>
   </section>
 </main>
 
+<!-- ═══ 页脚 ═══ -->
 <footer class="site-footer">
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="brand" href="index.html">
-          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="url(#glg)"/><path d="M7 19.5c2.6 0 3.2-3.5 5.7-3.5 2.4 0 3 3.5 5.6 3.5 2.5 0 3.2-3.5 5.7-3.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
-          观澜数据
+          <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sbgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sbgf)"/><path d="M16 8.5l1.8 4.7 4.7 1.8-4.7 1.8L16 21.5l-1.8-4.7-4.7-1.8 4.7-1.8z" fill="#fff"/><circle cx="23" cy="9" r="1.7" fill="rgba(255,255,255,.75)"/></svg>
+          SuperBuddy
         </a>
-        <p>实时数据采集与可观测性平台，服务 4,000+ 工程团队。</p>
+        <p>多模态大模型公司。一个伙伴，多种智能；懂你所见，伴你所想。</p>
         <span class="foot-status"><span class="dot"></span>所有系统正常运行</span>
       </div>
       <div class="foot-col">
-        <h4>产品</h4>
-        <a href="products.html#ingest">观澜采集</a>
-        <a href="products.html#insight">观澜洞察</a>
-        <a href="products.html#radar">观澜雷达</a>
-        <a href="pricing.html">定价</a>
+        <h4>模型</h4>
+        <a href="products.html#v5">SuperBuddy-V5</a>
+        <a href="products.html#flash">V5-Flash</a>
+        <a href="products.html#mini">V5-Mini（免费）</a>
+        <a href="products.html#suite">配套模型家族</a>
+        <a href="products.html#open">开源模型</a>
       </div>
       <div class="foot-col">
         <h4>资源</h4>
@@ -228,8 +176,9 @@
       <div class="foot-col">
         <h4>公司</h4>
         <a href="about.html">关于我们</a>
-        <a href="about.html#milestones">发展历程</a>
-        <a href="about.html#contact">联系我们</a>
+        <a href="about.html#team">团队</a>
+        <a href="about.html#join">加入我们</a>
+        <a href="help.html#contact">联系我们</a>
       </div>
       <div class="foot-col">
         <h4>法律</h4>
@@ -237,9 +186,26 @@
         <a href="terms.html">服务条款</a>
       </div>
     </div>
+    <div class="foot-contact">
+      <div class="foot-links">
+        <a href="https://t.me/tgds100" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram 频道</a>
+        <a href="https://t.me/tgds_chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3l-3.3 15.6c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.9 13.2 2 11.7c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram 社群</a>
+        <a href="https://github.com/tgds100/SuperEdge" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 015.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</a>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L8.1 10a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.9.5 2.9.7a2 2 0 011.6 2z"/></svg>027-8755 0120</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>support@superbuddy-ai.com</span>
+      </div>
+      <div class="foot-social">
+        <a href="/" title="X" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-6.8l-5.3-6.9L5.1 22H2l8.1-9.3L1.5 2h7l4.8 6.3L18.9 2zm-1.2 18h1.9L7.1 3.9H5.1L17.7 20z"/></svg></a>
+        <a href="/" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 01-1-2.8h-3v12.4a2.6 2.6 0 11-2.6-2.6c.3 0 .5 0 .8.1V9.8a5.6 5.6 0 00-.8-.1 5.6 5.6 0 105.6 5.6V9.9a7.3 7.3 0 004.3 1.4V8.3a4.3 4.3 0 01-3.3-2.5z"/></svg></a>
+        <a href="/" title="WhatsApp" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.5.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg></a>
+        <a href="/" title="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+        <a href="/" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2s-.2-1.6-.9-2.3c-.9-.9-1.9-.9-2.4-1C16.6 3.6 12 3.6 12 3.6s-4.6 0-7.7.3c-.5.1-1.5.1-2.4 1-.7.7-.9 2.3-.9 2.3S.8 9.1.8 11v1.8c0 1.9.2 3.8.2 3.8s.2 1.6.9 2.3c.9.9 2.1.9 2.6 1 1.9.2 7.5.3 7.5.3s4.6 0 7.7-.3c.5-.1 1.5-.1 2.4-1 .7-.7.9-2.3.9-2.3s.2-1.9.2-3.8V11c0-1.9-.2-3.8-.2-3.8zM9.7 15.1V8.5l6.1 3.3-6.1 3.3z"/></svg></a>
+        <a href="/" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+      </div>
+    </div>
     <div class="foot-bottom">
-      <span>&copy; 2026 观澜数据（上海）科技有限公司</span>
-      <span>沪ICP备2026104377号-1</span>
+      <span>&copy; 2026 超伴智能科技（武汉）有限公司</span>
+      <span>鄂ICP备2026145520号-1</span>
     </div>
   </div>
 </footer>

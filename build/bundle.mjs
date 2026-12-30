@@ -43,7 +43,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, resolve, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { randomUUID, randomBytes } from 'node:crypto';
+import { randomUUID, randomInt } from 'node:crypto';
 
 /* 本脚本在 build/ 下，ROOT 指向项目根目录 */
 const SELF = dirname(fileURLToPath(import.meta.url));
@@ -302,47 +302,41 @@ varsRec.hoisted = true;
 
 /* ══ 部署凭据 ═══════════════════════════════════════════════
  *
- * 默认在 src/config.js 写 __SE_ID__ / __SE_PASS__ / __SE_KEY__ / __SE_PIN__ 占位符：
- * 每次构建重新生成随机凭据，注入产物并写入 build/credentials.json。
- * 若某项被改成字面量（固定凭据），沿用 config.js 里写死的值；
- * credentials.json 始终记录产物实际使用的一组凭据（含固定与随机混合的情况）。
- *
- * 字符集刻意剔除了容易看混的 I O l 0 1 和 URL 里需要转义的符号。
+ * 每次执行打包都会强制随机生成一套全新凭据，注入产物顶部并同步写入 build/credentials.json：
+ *   - id（VLESS 节点标识）：标准 36 位随机 UUID（randomUUID，不套用字符表）
+ *   - pass / panelKey / panelPin：各 16 位随机串，字符表为 a-z、A-Z、0-9
+ *     剔除容易看混的 i I l 1 o 0 O（共 55 个字符），使用 randomInt 均匀抽样。
+ * src/config.js 里的四项字面量只是示例：打包时不会生效、不进入产物、也不回写源码。
+ * credentials.json 始终记录本次产物实际使用的一组凭据，忘记时打开它或产物顶部 CFG 查看。
  */
 
 const genToken = n => {
-  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
-  const b = randomBytes(n);
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
   let s = '';
-  for (let i = 0; i < n; i++) s += A[b[i] % A.length];
+  for (let i = 0; i < n; i++) s += A[randomInt(A.length)];
   return s;
 };
 
 const CRED_FIELDS = [
-  ['id', '__SE_ID__', () => randomUUID()],
-  ['pass', '__SE_PASS__', () => genToken(16)],
-  ['panelKey', '__SE_KEY__', () => genToken(16)],
-  ['panelPin', '__SE_PIN__', () => genToken(16)],
+  ['id', () => randomUUID()],
+  ['pass', () => genToken(16)],
+  ['panelKey', () => genToken(16)],
+  ['panelPin', () => genToken(16)],
 ];
 const cred = {};
-const fixedCred = [];
-for (const [key, placeholder, gen] of CRED_FIELDS) {
-  const m = varsRec.body.match(new RegExp(`\\b${key}\\s*:\\s*(['"])([^'"]*)\\1`));
-  if (m && m[2] !== placeholder) {
-    cred[key] = m[2];
-    fixedCred.push(key);
-  } else {
-    cred[key] = gen();
-  }
-}
+for (const [key, gen] of CRED_FIELDS) cred[key] = gen();
 writeFileSync(CRED, JSON.stringify(cred, null, 2) + '\n', 'utf8');
 
-/* 用函数形式替换，避免凭据里的 $ 被当成替换占位符。 */
-const injectCred = src => src
-  .replace('__SE_ID__', () => cred.id)
-  .replace('__SE_PASS__', () => cred.pass)
-  .replace('__SE_KEY__', () => cred.panelKey)
-  .replace('__SE_PIN__', () => cred.panelPin);
+/* 把顶部配置块里的四项凭据值替换成本次随机生成值：源码里无论是示例字面量还是
+ * __SE_*__ 占位符，都统一只替换引号内的值。用函数形式替换，避免 $ 被当成替换占位符。 */
+for (const [key] of CRED_FIELDS) {
+  const re = new RegExp(`(\\b${key}\\s*:\\s*['"])[^'"]*(['"])`);
+  if (!re.test(varsRec.body)) {
+    console.error(`[错误] src/config.js 的 CFG 中找不到配置项 ${key}。`);
+    process.exit(1);
+  }
+  varsRec.body = varsRec.body.replace(re, (m, p1, p2) => p1 + cred[key] + p2);
+}
 
 /* 依赖必须是单向的：若某模块引用了排在自己后面的模块，说明存在循环依赖，
  * 打包成 IIFE 后会在初始化阶段抛「变量未初始化」，而且部署后才暴露。 */
@@ -430,7 +424,7 @@ for (const imp of externalImports) lines.push(imp);
 if (externalImports.size) lines.push('');
 lines.push(`const __APP_VERSION = '${VERSION}';`);
 lines.push('');
-lines.push(injectCred(varsRec.body));
+lines.push(varsRec.body);
 lines.push('');
 lines.push('const __SITE = ' + embed(siteMap) + ';');
 lines.push('');
@@ -516,15 +510,10 @@ console.log(`静态资源  门面站 ${siteFiles.length} 个 / 面板 ${panelFil
 console.log(`产物      ${relative(ROOT, OUT).split('\\').join('/')}    ${kb} KB`);
 console.log(`注释行    ${commentLines} 行`);
 const credRel = relative(ROOT, CRED).split('\\').join('/');
-if (fixedCred.length === 0) {
-  console.log(`凭据      已重新生成并写入 ${credRel}`);
-  console.log('          面板入口 /?panel=<panelKey>，口令与节点标识都在该文件里');
-  console.log('          注意：每次打包都会换一组凭据，旧链接与旧面板入口立即失效');
-} else if (fixedCred.length === CRED_FIELDS.length) {
-  console.log(`凭据      固定凭据（来自 src/config.js），实际值已同步写入 ${credRel}`);
-} else {
-  console.log(`凭据      ${fixedCred.join(' / ')} 沿用 src/config.js 固定值，其余已重新生成；实际值写入 ${credRel}`);
-}
+console.log(`凭据      已随机生成并写入 ${credRel}`);
+console.log('          面板入口 /?panel=<panelKey>，口令与节点标识都在该文件里');
+console.log('          注意：每次打包都会换一组凭据，旧链接与旧面板入口立即失效');
+console.log('          源码 src/config.js 里的四项仅作示例，不参与构建，也不会同步回写');
 
 if (check.status !== 0) {
   console.error('\n[失败] 产物语法检查未通过，请勿部署：');
